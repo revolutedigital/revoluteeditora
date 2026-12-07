@@ -331,6 +331,65 @@ section { padding: clamp(40px, 6vw, 72px) 0; position: relative; }
 
 .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
 
+/* ---------- Hero com livros 3D (home) ----------
+   Texto + dois livros como objetos 3D: a capa é a <img>, a lombada é o ::before girado 90° pra trás a partir da
+   borda esquerda, o vinco da encadernação é o ::after. A inclinação vem de --px/--py (mouse, script.js) e a
+   flutuação usa a propriedade `translate`, separada de `transform`, pra uma não anular a outra.
+   Sem `filter` em nenhum ancestral dos livros: filter achata o preserve-3d e a lombada some. */
+.hero-split { display: grid; grid-template-columns: 1fr; justify-items: center; }
+.hero-books { position: relative; width: min(330px, 84%); height: clamp(130px, 22vh, 250px); margin-top: clamp(14px, 3vh, 32px); perspective: 1400px; }
+.book3d {
+  --t: clamp(10px, 1.6vw, 24px); /* espessura da lombada */
+  position: absolute;
+  bottom: 6%;
+  aspect-ratio: 456 / 640;
+  transform-style: preserve-3d;
+  transform: rotateY(calc(var(--base-ry) + var(--px, 0) * 7deg)) rotateX(calc(4deg + var(--py, 0) * -5deg));
+  transition: transform 500ms cubic-bezier(.2, .7, .3, 1);
+}
+.book3d img { position: relative; width: 100%; height: 100%; object-fit: cover; border-radius: 2px 5px 5px 2px; box-shadow: 18px 28px 50px -18px rgba(36, 28, 20, .55), 4px 6px 14px -6px rgba(36, 28, 20, .35); }
+.book3d::before {
+  content: ''; position: absolute; top: 0; left: 0; width: var(--t); height: 100%;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .45), rgba(255, 255, 255, .10) 45%, rgba(0, 0, 0, .25)), var(--spine, #241C14);
+  transform-origin: left center; transform: rotateY(90deg);
+  border-radius: 2px 0 0 2px;
+}
+.book3d::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: 2px 5px 5px 2px;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .32) 0, rgba(255, 255, 255, .18) 2.2%, rgba(0, 0, 0, .10) 4.5%, transparent 9%, transparent 70%, rgba(255, 255, 255, .07));
+}
+.book3d-front { --base-ry: 32deg; left: 20%; height: 92%; z-index: 2; }
+.book3d-back { --base-ry: 26deg; right: 16%; height: 78%; bottom: 22%; z-index: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .book3d-front { animation: book-float 6s ease-in-out infinite alternate; }
+  .book3d-back { animation: book-float 7s ease-in-out -2.5s infinite alternate; }
+}
+@keyframes book-float { from { translate: 0 0; } to { translate: 0 -12px; } }
+/* No celular a faixa de etiquetas sai: os livros já ocupam esse espaço visual. Tela baixa demais: livros saem também. */
+/* No celular: a faixa de etiquetas e o botão "Ver os títulos" saem (rolar já leva aos títulos) e os livros ocupam
+   esse espaço. Tela baixa demais (iPhone SE, celular deitado): os livros saem e o botão volta. */
+@media (max-width: 899px) {
+  .hero-split + .hero-ticker { display: none; }
+  .hero-split .hero-actions .btn-outline { display: none; }
+}
+@media (max-width: 899px) and (max-height: 700px) {
+  .hero-books { display: none; }
+  .hero-split .hero-actions .btn-outline { display: inline-flex; }
+}
+@media (min-width: 900px) {
+  .hero-split { max-width: 1360px; grid-template-columns: 1.1fr .9fr; justify-items: stretch; align-items: center; gap: clamp(24px, 4vw, 72px); text-align: left; }
+  .hero-split .hero-title { font-size: clamp(36px, min(5.6vw, 8.4vh), 84px); }
+  .hero-split .hero-sub { margin-left: 0; }
+  .hero-split .hero-actions { justify-content: flex-start; }
+  /* Proporção fixa: as posições dos livros são em % da caixa, então a caixa não pode esticar só num eixo. */
+  .hero-books { height: auto; aspect-ratio: 5 / 4; width: min(100%, 720px, calc(62vh * 1.25)); justify-self: center; margin-top: 0; }
+  .book3d-front { left: 4%; }
+  .book3d-back { right: 0; }
+}
+@media (min-width: 1440px) {
+  .hero-split { grid-template-columns: 1fr 1fr; }
+}
+
 /* ---------- Hero ticker ---------- */
 .hero-ticker {
   position: relative;

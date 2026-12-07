@@ -39,6 +39,7 @@ Página `/catalogo` e `/catalogo/<cliente>` (ex.: `/catalogo/mairinque`): o comp
 ## Desempenho e acessibilidade (2026-12-07)
 - Logo em SVG (`Assets/Marca/logotipo-revolute-editora.svg`, viewBox recortado rente ao desenho, igual ao PNG). O PNG fica só pra OG/compartilhamento.
 - Hero ocupa 100svh; tipografia escala por `min(vw, vh)`. Faixa de etapas some abaixo de 700px de altura.
+- Hero da home (`.hero-split`): texto + os dois livros em 3D (`.book3d`: capa = `<img>`, lombada = `::before` girado 90°, cor da lombada em `--spine`, tirada da borda da capa). Inclinação pelo mouse via `--px`/`--py` (script.js, só mouse de verdade) e flutuação pela propriedade `translate`. Nunca pôr `filter` num ancestral dos livros: achata o 3D. No celular, a faixa de etapas e o botão "Ver os títulos" saem pra caber; abaixo de 700px de altura os livros saem e o botão volta. A `/publique` usa o hero centralizado antigo.
 - Capas do Coragi com `srcset` (240w/480w). Capa nova precisa das duas versões.
 - Galeria pausa sozinha fora da tela e tem botão "Pausar capas" (WCAG 2.2.2).
 - Texto laranja pequeno usa `--orange-text` (#A84800): o `--orange` dá 3,8:1 no creme, abaixo de 4,5.

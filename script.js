@@ -176,6 +176,27 @@
         card.style.removeProperty('--ry');
       });
     });
+
+    // Livros 3D do hero acompanham o mouse pela tela inteira do hero (--px/--py entre -1 e 1, lidos no CSS).
+    const heroBooks = document.querySelector('[data-hero-books]');
+    const topBand = document.querySelector('.top-band');
+    if (heroBooks && topBand) {
+      let booksFrame = null;
+      topBand.addEventListener('pointermove', (event) => {
+        if (booksFrame) return;
+        booksFrame = requestAnimationFrame(() => {
+          booksFrame = null;
+          const px = (event.clientX / window.innerWidth) * 2 - 1;
+          const py = (event.clientY / window.innerHeight) * 2 - 1;
+          heroBooks.style.setProperty('--px', px.toFixed(3));
+          heroBooks.style.setProperty('--py', py.toFixed(3));
+        });
+      });
+      topBand.addEventListener('pointerleave', () => {
+        heroBooks.style.removeProperty('--px');
+        heroBooks.style.removeProperty('--py');
+      });
+    }
   }
 
   /* ---------- Modal + formulário ---------- */

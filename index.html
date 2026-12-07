@@ -114,13 +114,24 @@
 
   <!-- HERO -->
   <header class="hero" id="topo">
-    <div class="wrap hero-inner reveal">
+    <div class="wrap hero-inner hero-split">
+      <div class="hero-copy reveal">
       <p class="kicker">Editora Revolute · Para livrarias e lojas</p>
       <h1 class="hero-title">Livros com divulgação por trás, prontos pra sua prateleira.</h1>
       <p class="hero-sub">A Editora Revolute produz, registra e divulga os próprios títulos. Se você tem livraria, papelaria ou loja de presentes, a gente te manda o <span class="hl">catálogo</span> com as <span class="hl">condições de revenda</span> e cuida do <span class="hl">envio</span> dos livros.</p>
       <div class="hero-actions">
         <a href="#" class="btn btn-primary" data-open-modal>Quero revender os livros</a>
         <a href="#titulos" class="btn btn-outline">Ver os títulos</a>
+      </div>
+      </div>
+      <!-- Os dois títulos como objetos 3D (capa + lombada + sombra). Decorativo: os mesmos livros, com texto, estão em #titulos. -->
+      <div class="hero-books" data-hero-books aria-hidden="true">
+        <div class="book3d book3d-back" style="--spine:#0c1a22">
+          <img src="Assets/Livros/uma-cama-para-chamar-de-minha.webp" width="451" height="640" alt="" decoding="async">
+        </div>
+        <div class="book3d book3d-front" style="--spine:#270705">
+          <img src="Assets/Livros/quatro-caras-entram-em-um-bar.webp" width="456" height="640" alt="" fetchpriority="high" decoding="async">
+        </div>
       </div>
     </div>
     <div class="hero-ticker" aria-hidden="true">
