@@ -518,6 +518,8 @@ blockquote.pull {
 .book-desc { margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: var(--text-muted); }
 .book-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; padding: 0; }
 .book-tags li { font-size: 12px; font-weight: 600; color: var(--text); background: var(--bg-tint); border-radius: var(--radius-pill); padding: 4px 11px; }
+.book-link { margin-top: 18px; padding: 10px 20px; font-size: 14px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 @media (max-width: 480px) {
   .book-card { flex-direction: column; }
   .book-cover { width: 132px; }
