@@ -51,7 +51,7 @@ function urlDeOrigem(bruta, padrao) {
   return padrao;
 }
 
-function montarEventoLead({ eventId, agora, urlPadrao, sourceUrl, nome, email, telefone, fbp, fbc, ip, userAgent }) {
+function montarEventoLead({ eventId, agora, urlPadrao, sourceUrl, nome, email, telefone, fbp, fbc, ip, userAgent, contentName = 'Livro sob medida' }) {
   const { primeiro, ultimo } = normalizarNome(nome);
   const emailNormalizado = normalizarEmail(email);
   const telefoneNormalizado = normalizarTelefone(telefone);
@@ -73,7 +73,7 @@ function montarEventoLead({ eventId, agora, urlPadrao, sourceUrl, nome, email, t
     action_source: 'website',
     event_source_url: urlDeOrigem(sourceUrl, urlPadrao),
     user_data: usuario,
-    custom_data: { content_name: 'Livro sob medida' },
+    custom_data: { content_name: contentName },
   };
 }
 

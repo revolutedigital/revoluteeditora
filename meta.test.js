@@ -105,3 +105,8 @@ test('400 é recusa (não repete); 429, 5xx e rede caída são passageiras; nada
   const semEvento = await enviarEvento(config, evento, resposta(200, { events_received: 0 }));
   assert.equal(semEvento.ok, false);
 });
+
+test('content_name do Lead separa revenda de publicação; sem informar, mantém o rótulo antigo', () => {
+  assert.equal(montarEventoLead({ ...base, contentName: 'Revenda' }).custom_data.content_name, 'Revenda');
+  assert.equal(montarEventoLead(base).custom_data.content_name, 'Livro sob medida');
+});

@@ -1,18 +1,21 @@
-# Editora Revolute — LP "Sua história vira livro"
+# Editora Revolute — site (livrarias + autores)
 
 Site da Editora Revolute em produção em **https://editorarevolute.com.br** (versão oficial sem `www`; `www` redireciona 301). Repo: `revolutedigital/revoluteeditora`.
 
-## Produto e público
-- **Oferta:** quem tem uma história mas não tem manuscrito nem tempo pra escrever. A Editora faz entrevista guiada → redação completa → leitura crítica → design de capa → registro da obra → impressão → lançamento → marketing pós-lançamento. Prazo comunicado: ~4 meses.
-- **Público:** especialistas, profissionais liberais e empresários que querem o livro como ativo de autoridade (o CTA final trata o livro como "ativo começando a trabalhar").
-- **Preço:** não aparece na página. A seção `#investimento` vende "sob medida" e leva ao orçamento. Não inventar valor.
-- **Prova real usada na LP:** a seção `#livros` (cards de "Quatro caras entram em um bar", de Gustavo Perin, e "Uma cama para chamar de minha", de Brenda Rosso, mais a coleção Coragi, 14 volumes didáticos, do zero ao impresso), com capas em `Assets/Livros/` (Coragi em `Assets/Livros/coragi/`). A seção `#marcas` (lista de nomes de clientes) foi removida em 2026-12-07: nomes soltos, sem logo, depoimento ou case, pareciam inventados. Não reintroduzir lista de nomes sem substância (logo, depoimento ou case real). Não acrescentar nome, número ou depoimento sem confirmação do Igor.
-- **Tom:** informal e próximo, sempre na 2ª pessoa ("Você tem a história. A gente escreve o livro.").
+## Produto e público (desde 2026-12-07)
+Pedido da Brenda: o foco do site é **vender os livros que a Revolute produziu**; captar autor vira secundário e sem "fazemos do zero". Dois públicos, dois lugares:
+- **`/` (home) fala com livrarias e lojas.** Mostra só títulos produzidos pela Revolute: *Quatro caras entram em um bar* (Gustavo Perin, ISBN 978-65-978410-0-4, 156 p.) e *Uma cama para chamar de minha* (Brenda Rosso, ISBN 978-65-02-45163-2, 204 p., 14,8 × 21 cm). A coleção Coragi aparece como "também produzimos", **não** está à venda pra lojista. CTA: "Quero revender" → catálogo e condições pelo WhatsApp. Sem preço de repasse no site (o `/catalogo` continua privado, enviado pela equipe). A editora é quem envia os livros.
+- **O leitor final compra na página de cada livro** (`gustavoperin.editorarevolute.com.br/livro`; a da Brenda ainda vai ao ar e, quando for, ganha o botão "Página do leitor" no card).
+- **`/publique` fala com autor que já tem o texto pronto ou quase** (oferta "manuscrito pronto", copy recuperada do commit `22c4456`): leitura crítica, capa, registro, impressão, lançamento e marketing. ~3 meses. Sem preço.
+- **Não prometer marketplace:** o Perin só está na Amazon em e-book (Kindle).
+- **Pendente com a Brenda:** quais condições de revenda podem aparecer no site (pedido mínimo, consignação, prazo, frete). Até lá, nada de condição específica na home.
+- A oferta "Sua história vira livro" (ghostwriting) saiu do ar; está na tag `oferta-sua-historia-2026-12-07`.
+- **Tom:** informal e próximo, 2ª pessoa. Não acrescentar nome, número ou depoimento sem confirmação do Igor.
 
 ## Conversão
-CTA único: **"Quero contar minha história"** (e variações) abre um modal com nome, e-mail e telefone (`[data-open-modal]`). No submit, [script.js](script.js):
-1. dispara `POST /api/contato` sem esperar resposta (`keepalive`), que manda e-mail via SMTP;
-2. abre o WhatsApp `5515981828332` com os dados preenchidos. **O WhatsApp é o canal principal**; o e-mail é só cópia.
+Os dois formulários usam o mesmo modal (`[data-open-modal]`), com `data-interesse` no `<form>`: `revenda` na home (com campo opcional "Loja") e `publicar` na `/publique`. No submit, [script.js](script.js):
+1. dispara `POST /api/contato` sem esperar resposta (`keepalive`), com `interesse` e `loja`; o servidor muda o assunto do e-mail ("Revenda (lojista)" / "Publicação (autor)") e o `content_name` do Lead na Conversions API (`Revenda` / `Publicação`);
+2. abre o WhatsApp `5515981828332` (mesmo número pros dois públicos, por enquanto) com a mensagem de cada interesse. **O WhatsApp é o canal principal**; o e-mail é só cópia.
 
 `/bio` ([bio.html](bio.html)) é o cartão de visita digital (link do Instagram `@revolute_editora`), com WhatsApp, telefone, site, e-mail e Instagram. Fica fora do sitemap de propósito.
 
@@ -31,10 +34,18 @@ Página `/catalogo` e `/catalogo/<cliente>` (ex.: `/catalogo/mairinque`): o comp
 - CSS e JS vão com `?v={{ASSET_VERSION}}` (timestamp do boot), o que invalida o cache da Cloudflare e do navegador a cada deploy. Arquivo novo de CSS/JS precisa do mesmo sufixo.
 - Cache: `/Assets` com 7 dias + `immutable` (arquivo trocado precisa de **nome novo**); o restante com 1h.
 - Fonte Hellix self-hosted (`Assets/Fonts`). Paleta em tokens no `:root` de [styles.css](styles.css) (âmbar `#FFC72C`, laranja `#C45500`, fundo creme `#FFFCF6`). Um CSS só, compartilhado entre `/` e `/bio`. Cuidado com seletor global (`nav` já causou colisão na /bio, ver `fca40b2`).
-- SEO: `robots.txt` e `sitemap.xml` são gerados no server. Host `*.railway.app` recebe `noindex` automaticamente. JSON-LD `Organization` + `Service` no `<head>` da home.
+- SEO: `robots.txt` e `sitemap.xml` são gerados no server. Host `*.railway.app` recebe `noindex` automaticamente. JSON-LD na home: `@graph` com `Organization`, dois `Book` (ISBN, páginas) e `FAQPage` (mesmas perguntas da seção `#perguntas`; mudou uma, muda as duas). Na `/publique`: `Service` + `BreadcrumbList`. `/publique` entra no sitemap.
+
+## Desempenho e acessibilidade (2026-12-07)
+- Logo em SVG (`Assets/Marca/logotipo-revolute-editora.svg`, viewBox recortado rente ao desenho, igual ao PNG). O PNG fica só pra OG/compartilhamento.
+- Hero ocupa 100svh; tipografia escala por `min(vw, vh)`. Faixa de etapas some abaixo de 700px de altura.
+- Capas do Coragi com `srcset` (240w/480w). Capa nova precisa das duas versões.
+- Galeria pausa sozinha fora da tela e tem botão "Pausar capas" (WCAG 2.2.2).
+- Texto laranja pequeno usa `--orange-text` (#A84800): o `--orange` dá 3,8:1 no creme, abaixo de 4,5.
+- Formulário: máscara de telefone BR, validação por campo com `aria-invalid`, foco preso no modal.
 
 ## Rastreio (Meta)
-- **Pixel** no `<head>` de `/` e `/bio` (placeholder `{{META_PIXEL}}`, preenchido pelo server): `PageView`. **Lead** dispara em [script.js](script.js) no submit do modal, depois da validação (nunca no clique que abre o modal), com `eventID`.
+- **Pixel** no `<head>` de `/` e `/bio` (placeholder `{{META_PIXEL}}`, preenchido pelo server): `PageView`. A fila do `fbq` existe desde o início, mas o `fbevents.js` só baixa depois do `load`/ocioso ou na primeira interação (custava ~290 ms de CPU no celular). Nenhum evento se perde: tudo entra na fila. **Lead** dispara em [script.js](script.js) no submit do modal, depois da validação (nunca no clique que abre o modal), com `eventID`.
 - **Conversions API**: o mesmo `eventId` vai no `POST /api/contato`; [meta.js](meta.js) monta o `Lead` com e-mail, telefone (DDI 55), nome em SHA-256, `fbp`, `fbc`, IP (`cf-connecting-ip`) e user agent, e envia ao Graph. A Meta junta Pixel e API pelo `event_id` e conta um lead só. E-mail e Meta são independentes: um fora do ar não derruba o outro.
 - [tracking.js](tracking.js) guarda UTMs e ids de clique (primeiro e último toque, 90 dias, `localStorage`) e monta o `fbc` quando o Pixel ainda não gravou o cookie. As UTMs seguem no e-mail do lead ("Origem do clique"); o texto do WhatsApp não leva UTM.
 - Teste: `npm test` (lógica da Meta). Validar de verdade: `META_TEST_EVENT_CODE` + aba "Eventos de teste" do dataset, conferindo que Pixel e servidor aparecem com o mesmo event_id e "Desduplicado".

@@ -2,6 +2,12 @@
   'use strict';
 
   const WHATSAPP_NUMBER = '5515981828332';
+  // Cada página diz no formulário (data-interesse) quem está chamando: lojista na home, autor na /publique.
+  // O servidor recebe o mesmo nome e escolhe o assunto do e-mail e o content_name do Lead na Conversions API.
+  const INTERESSES = {
+    revenda: { abertura: 'Olá! Tenho uma loja e quero receber o catálogo de revenda da Editora Revolute.', evento: 'Revenda' },
+    publicar: { abertura: 'Olá! Tenho um livro e quero publicar com a Editora Revolute.', evento: 'Publicação' },
+  };
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- Loading screen ---------- */
@@ -13,7 +19,7 @@
       document.body.style.overflow = 'hidden';
       const wordEl = loader.querySelector('[data-loader-word]');
       const fillEl = loader.querySelector('[data-loader-fill]');
-      const words = ['Contar', 'Escrever', 'Publicar'];
+      const words = (loader.dataset.loaderWords || 'Escrever,Publicar,Vender').split(',');
 
       let wordIndex = 0;
       const wordTimer = window.setInterval(() => {
@@ -78,19 +84,42 @@
     let isDragging = false;
     let dragStartX = 0;
     let dragStartScroll = 0;
-    let autoplayPaused = false;
+    let autoplayPaused = false;   // hover (só mouse de verdade)
+    let userPaused = false;       // botão "Pausar capas" (WCAG 2.2.2: movimento automático precisa de pausa)
+    let galleryVisible = false;   // fora da tela o loop para de vez, em vez de rodar 60x/s à toa
+    let frameId = null;
     const AUTOPLAY_SPEED = 0.55;
 
     function step() {
-      if (!isDragging && !autoplayPaused && !prefersReducedMotion) {
+      frameId = null;
+      if (!galleryVisible || userPaused || prefersReducedMotion) return;
+      if (!isDragging && !autoplayPaused) {
         const halfWidth = galleryTrack.scrollWidth / 2;
         if (halfWidth > 0) {
           galleryWrap.scrollLeft = (galleryWrap.scrollLeft + AUTOPLAY_SPEED) % halfWidth;
         }
       }
-      requestAnimationFrame(step);
+      frameId = requestAnimationFrame(step);
     }
-    requestAnimationFrame(step);
+    function startLoop() {
+      if (frameId === null) frameId = requestAnimationFrame(step);
+    }
+
+    new IntersectionObserver((entries) => {
+      galleryVisible = entries[0].isIntersecting;
+      if (galleryVisible) startLoop();
+    }).observe(galleryWrap);
+
+    const galleryToggle = document.querySelector('[data-gallery-toggle]');
+    const galleryToggleLabel = document.querySelector('[data-gallery-toggle-label]');
+    if (galleryToggle && galleryToggleLabel) {
+      galleryToggle.addEventListener('click', () => {
+        userPaused = !userPaused;
+        galleryToggle.setAttribute('aria-pressed', String(userPaused));
+        galleryToggleLabel.textContent = userPaused ? 'Retomar capas' : 'Pausar capas';
+        if (!userPaused) startLoop();
+      });
+    }
 
     const supportsHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
     if (supportsHover) {
@@ -114,6 +143,41 @@
     });
   }
 
+  /* ---------- Nav ganha destaque depois que o hero sai da tela ---------- */
+  const navEl = document.querySelector('nav');
+  const heroEl = document.querySelector('.hero');
+  if (navEl && heroEl) {
+    new IntersectionObserver((entries) => {
+      navEl.classList.toggle('is-scrolled', !entries[0].isIntersecting);
+    }, { rootMargin: '-80px 0px 0px 0px', threshold: 0.6 }).observe(heroEl);
+  }
+
+  /* ---------- Inclinação 3D dos cards de livro (só mouse de verdade, sem movimento reduzido) ---------- */
+  const canTilt = window.matchMedia('(hover: hover) and (pointer: fine)').matches && !prefersReducedMotion;
+  if (canTilt) {
+    const MAX_TILT = 5; // graus
+    document.querySelectorAll('.book-card').forEach((card) => {
+      let tiltFrame = null;
+      card.addEventListener('pointermove', (event) => {
+        if (tiltFrame) return;
+        tiltFrame = requestAnimationFrame(() => {
+          tiltFrame = null;
+          const rect = card.getBoundingClientRect();
+          const x = (event.clientX - rect.left) / rect.width - 0.5;
+          const y = (event.clientY - rect.top) / rect.height - 0.5;
+          card.style.setProperty('--ry', `${(x * MAX_TILT * 2).toFixed(2)}deg`);
+          card.style.setProperty('--rx', `${(-y * MAX_TILT * 2).toFixed(2)}deg`);
+          card.classList.add('is-tilting');
+        });
+      });
+      card.addEventListener('pointerleave', () => {
+        card.classList.remove('is-tilting');
+        card.style.removeProperty('--rx');
+        card.style.removeProperty('--ry');
+      });
+    });
+  }
+
   /* ---------- Modal + formulário ---------- */
   const overlay = document.querySelector('[data-modal-overlay]');
   const openTriggers = document.querySelectorAll('[data-open-modal]');
@@ -121,6 +185,26 @@
   const leadForm = document.querySelector('[data-lead-form]');
   const formError = document.querySelector('[data-form-error]');
   let lastFocusedElement = null;
+
+  const modalBox = overlay ? overlay.querySelector('.modal') : null;
+  const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
+
+  // Prende o Tab dentro do modal enquanto ele está aberto (senão o teclado "vaza" pra página atrás do overlay).
+  function trapFocus(event) {
+    if (event.key !== 'Tab' || !overlay.classList.contains('visible')) return;
+    const focusables = Array.from(modalBox.querySelectorAll(FOCUSABLE));
+    if (!focusables.length) return;
+    const first = focusables[0];
+    const last = focusables[focusables.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+  if (overlay && modalBox) document.addEventListener('keydown', trapFocus);
 
   function openModal(event) {
     if (event) event.preventDefault();
@@ -150,7 +234,49 @@
     if (event.key === 'Escape' && overlay && overlay.classList.contains('visible')) closeModal();
   });
 
+  /* Máscara de telefone BR: (DD) 9XXXX-XXXX ou (DD) XXXX-XXXX, com DDI 55 colado removido. */
+  function formatarTelefone(valor) {
+    let digitos = valor.replace(/\D/g, '');
+    if (digitos.length > 11 && digitos.startsWith('55')) digitos = digitos.slice(2);
+    digitos = digitos.slice(0, 11);
+    if (digitos.length <= 2) return digitos ? `(${digitos}` : '';
+    const ddd = digitos.slice(0, 2);
+    const resto = digitos.slice(2);
+    if (resto.length <= 4) return `(${ddd}) ${resto}`;
+    const corte = resto.length === 9 ? 5 : 4;
+    return `(${ddd}) ${resto.slice(0, corte)}-${resto.slice(corte)}`;
+  }
+
+  const VALIDADORES = {
+    nome: (valor) => valor.length >= 2,
+    email: (valor) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(valor),
+    telefone: (valor) => {
+      const digitos = valor.replace(/\D/g, '');
+      return digitos.length === 10 || digitos.length === 11;
+    },
+  };
+
+  function marcarCampo(nomeCampo, valido) {
+    const campo = leadForm.elements[nomeCampo];
+    const mensagem = leadForm.querySelector(`[data-field-error="${nomeCampo}"]`);
+    campo.setAttribute('aria-invalid', String(!valido));
+    if (mensagem) mensagem.hidden = valido;
+  }
+
   if (leadForm) {
+    const campoTelefone = leadForm.elements.telefone;
+    campoTelefone.addEventListener('input', () => {
+      campoTelefone.value = formatarTelefone(campoTelefone.value);
+    });
+    // Depois do primeiro erro, cada campo se corrige sozinho conforme a pessoa digita (sem precisar reenviar).
+    Object.keys(VALIDADORES).forEach((nomeCampo) => {
+      leadForm.elements[nomeCampo].addEventListener('input', (event) => {
+        if (event.target.getAttribute('aria-invalid') === 'true') {
+          marcarCampo(nomeCampo, VALIDADORES[nomeCampo](event.target.value.trim()));
+        }
+      });
+    });
+
     leadForm.addEventListener('submit', (event) => {
       event.preventDefault();
       const formData = new FormData(leadForm);
@@ -158,15 +284,22 @@
       const email = String(formData.get('email') || '').trim();
       const telefone = String(formData.get('telefone') || '').trim();
 
-      if (!nome || !email || !telefone) {
+      const valores = { nome, email, telefone };
+      const invalidos = Object.keys(VALIDADORES).filter((nomeCampo) => !VALIDADORES[nomeCampo](valores[nomeCampo]));
+      Object.keys(VALIDADORES).forEach((nomeCampo) => marcarCampo(nomeCampo, !invalidos.includes(nomeCampo)));
+      if (invalidos.length) {
         formError.removeAttribute('hidden');
+        leadForm.elements[invalidos[0]].focus();
         return;
       }
       formError.setAttribute('hidden', '');
 
+      const interesse = INTERESSES[leadForm.dataset.interesse] ? leadForm.dataset.interesse : 'publicar';
+      const loja = String(formData.get('loja') || '').trim().slice(0, 120);
       const mensagem = [
-        'Olá! Quero contar minha história e transformar em livro com a Editora Revolute.',
+        INTERESSES[interesse].abertura,
         `Nome: ${nome}`,
+        ...(loja ? [`Loja: ${loja}`] : []),
         `E-mail: ${email}`,
         `Telefone: ${telefone}`,
       ].join('\n');
@@ -176,14 +309,14 @@
       const rastro = window.RevTrack ? window.RevTrack.contexto() : {};
       const eventId = window.RevTrack ? window.RevTrack.novoEventId() : null;
       if (eventId && typeof window.fbq === 'function') {
-        window.fbq('track', 'Lead', { content_name: 'Livro sob medida' }, { eventID: eventId });
+        window.fbq('track', 'Lead', { content_name: INTERESSES[interesse].evento }, { eventID: eventId });
       }
 
       fetch('/api/contato', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         keepalive: true,
-        body: JSON.stringify({ nome, email, telefone, eventId, ...rastro }),
+        body: JSON.stringify({ nome, email, telefone, loja, interesse, eventId, ...rastro }),
       }).catch(() => {
         // Envio por e-mail é best-effort; o WhatsApp continua sendo o canal principal.
       });
@@ -191,6 +324,7 @@
       const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(mensagem)}`;
       window.open(whatsappUrl, '_blank', 'noopener');
       leadForm.reset();
+      Object.keys(VALIDADORES).forEach((nomeCampo) => leadForm.elements[nomeCampo].removeAttribute('aria-invalid'));
       closeModal();
     });
   }

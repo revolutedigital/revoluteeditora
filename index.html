@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 {{META_PIXEL}}
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Editora Revolute · Você fala, a gente escreve o livro</title>
-<meta name="description" content="A Editora Revolute transforma sua história em livro publicado: entrevista, redação, design de capa, registro da obra, impressão e lançamento.">
+<title>Editora Revolute · Livros para revender na sua livraria ou loja</title>
+<meta name="description" content="Catálogo de revenda da Editora Revolute para livrarias e lojas: Quatro caras entram em um bar, de Gustavo Perin, e Uma cama para chamar de minha, de Brenda Rosso. Condições pelo WhatsApp.">
 <meta name="robots" content="{{ROBOTS_CONTENT}}">
 <link rel="canonical" href="{{SITE_URL}}/">
 
@@ -16,57 +16,83 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Editora Revolute">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Editora Revolute · Você fala, a gente escreve o livro">
-<meta property="og:description" content="A Editora Revolute transforma sua história em livro publicado: entrevista, redação, design de capa, registro da obra, impressão e lançamento.">
+<meta property="og:title" content="Editora Revolute · Livros para revender na sua livraria ou loja">
+<meta property="og:description" content="Títulos produzidos e divulgados pela Editora Revolute, com catálogo e condições de revenda enviados pelo WhatsApp.">
 <meta property="og:url" content="{{SITE_URL}}/">
 <meta property="og:image" content="{{SITE_URL}}/Assets/bg_cta_livros.webp">
 <meta property="og:image:width" content="1920">
 <meta property="og:image:height" content="1080">
 
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Editora Revolute · Você fala, a gente escreve o livro">
-<meta name="twitter:description" content="A Editora Revolute transforma sua história em livro publicado: entrevista, redação, design de capa, registro da obra, impressão e lançamento.">
+<meta name="twitter:title" content="Editora Revolute · Livros para revender na sua livraria ou loja">
+<meta name="twitter:description" content="Títulos produzidos e divulgados pela Editora Revolute, com catálogo e condições de revenda enviados pelo WhatsApp.">
 <meta name="twitter:image" content="{{SITE_URL}}/Assets/bg_cta_livros.webp">
 
+<link rel="preload" href="Assets/Fonts/Hellix-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="Assets/Fonts/Hellix-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css?v={{ASSET_VERSION}}">
 
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Editora Revolute",
-  "url": "{{SITE_URL}}/",
-  "logo": "{{SITE_URL}}/Assets/Marca/apple-touch-icon.png",
-  "description": "Editora que transforma histórias e conteúdo gravado em livros publicados, cuidando de redação, design de capa, registro da obra, impressão, lançamento e marketing pós-lançamento.",
-  "sameAs": [
-    "https://www.instagram.com/revolute_editora"
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "{{SITE_URL}}/#editora",
+      "name": "Editora Revolute",
+      "url": "{{SITE_URL}}/",
+      "logo": "{{SITE_URL}}/Assets/Marca/apple-touch-icon.png",
+      "description": "Editora de Sorocaba (SP) que produz, registra e divulga os próprios títulos e atende livrarias e lojas que querem revendê-los.",
+      "address": { "@type": "PostalAddress", "addressLocality": "Sorocaba", "addressRegion": "SP", "addressCountry": "BR" },
+      "contactPoint": { "@type": "ContactPoint", "contactType": "sales", "telephone": "+55-15-98182-8332", "availableLanguage": "pt-BR" },
+      "sameAs": ["https://www.instagram.com/revolute_editora"]
+    },
+    {
+      "@type": "Book",
+      "name": "Quatro caras entram em um bar",
+      "author": { "@type": "Person", "name": "Gustavo Perin" },
+      "publisher": { "@id": "{{SITE_URL}}/#editora" },
+      "isbn": "9786597841004",
+      "numberOfPages": 156,
+      "genre": "Ficção filosófica",
+      "inLanguage": "pt-BR",
+      "url": "https://gustavoperin.editorarevolute.com.br/livro"
+    },
+    {
+      "@type": "Book",
+      "name": "Uma cama para chamar de minha",
+      "author": { "@type": "Person", "name": "Brenda Rosso" },
+      "publisher": { "@id": "{{SITE_URL}}/#editora" },
+      "isbn": "9786502451632",
+      "numberOfPages": 204,
+      "genre": "Romance",
+      "inLanguage": "pt-BR"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Por que o preço não aparece no site?", "acceptedAnswer": { "@type": "Answer", "text": "Preço de repasse é só pra quem revende. A Editora Revolute envia o catálogo com valores e condições direto no WhatsApp da loja." } },
+        { "@type": "Question", "name": "Quem envia os livros?", "acceptedAnswer": { "@type": "Answer", "text": "A própria Editora Revolute. Você faz o pedido com a editora e recebe os livros na sua loja, sem distribuidora no meio." } },
+        { "@type": "Question", "name": "Sou leitor. Posso comprar um exemplar por aqui?", "acceptedAnswer": { "@type": "Answer", "text": "Esta página é para lojistas. Cada livro tem a própria página de venda para o leitor, como a de Quatro caras entram em um bar em gustavoperin.editorarevolute.com.br/livro." } },
+        { "@type": "Question", "name": "A Editora Revolute publica livros de outros autores?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. Para quem já tem o texto pronto ou quase, a editora cuida da leitura crítica, da capa, do registro, da impressão e do lançamento. Os detalhes estão em editorarevolute.com.br/publique." } }
+      ]
+    }
   ]
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Service",
-  "serviceType": "Redação, edição e publicação de livros a partir de conteúdo gravado",
-  "provider": {
-    "@type": "Organization",
-    "name": "Editora Revolute"
-  },
-  "areaServed": "BR",
-  "description": "Entrevista guiada, redação completa do livro, leitura crítica, design de capa, registro da obra, impressão, coordenação de lançamento e marketing pós-lançamento para quem tem uma história mas nunca teve tempo de escrever."
 }
 </script>
 </head>
 <body>
 
 <!-- LOADING SCREEN -->
-<div class="loader" data-loader aria-hidden="true">
+<div class="loader" data-loader data-loader-words="Publicar,Imprimir,Vender" aria-hidden="true">
   <div class="loader-center">
-    <img src="Assets/Marca/Logotipo - Revolute Editora.png" alt="" class="loader-logo">
-    <div class="loader-word" data-loader-word>Contar</div>
+    <img src="Assets/Marca/logotipo-revolute-editora.svg" width="857" height="267" alt="" class="loader-logo">
+    <div class="loader-word" data-loader-word>Publicar</div>
   </div>
   <div class="loader-bar"><div class="loader-bar-fill" data-loader-fill></div></div>
 </div>
+
+<div class="scroll-progress" aria-hidden="true"></div>
 
 <div class="top-band">
   <div class="top-band-bg" aria-hidden="true"></div>
@@ -74,215 +100,90 @@
   <nav>
     <div class="nav-pill">
       <a href="#topo" class="nav-brand">
-        <img src="Assets/Marca/Logotipo - Revolute Editora.png" alt="Editora Revolute" class="brand-logo">
+        <img src="Assets/Marca/logotipo-revolute-editora.svg" width="857" height="267" alt="Editora Revolute" class="brand-logo">
       </a>
       <div class="nav-links">
+        <a href="#titulos">Títulos</a>
+        <a href="#por-que">Por que revender</a>
         <a href="#como-funciona">Como funciona</a>
-        <a href="#investimento">Investimento</a>
-        <a href="#livros">Cases</a>
+        <a href="/publique">Para autores</a>
       </div>
-      <a href="#" class="nav-cta" data-open-modal>Quero contar minha história</a>
+      <a href="#" class="nav-cta" data-open-modal>Quero revender</a>
     </div>
   </nav>
 
   <!-- HERO -->
   <header class="hero" id="topo">
     <div class="wrap hero-inner reveal">
-      <p class="kicker">Editora Revolute</p>
-      <h1 class="hero-title">Você tem a história. A gente escreve o livro.</h1>
-      <p class="hero-sub">Você grava uma conversa com a nossa equipe (ou aproveita material que já tem: entrevistas, palestras, vídeos), e nós transformamos isso num livro publicado, com o seu nome na capa: <span class="hl">entrevista</span>, <span class="hl">redação</span>, <span class="hl">capa</span>, <span class="hl">registro</span> e <span class="hl">lançamento</span>.</p>
+      <p class="kicker">Editora Revolute · Para livrarias e lojas</p>
+      <h1 class="hero-title">Livros com divulgação por trás, prontos pra sua prateleira.</h1>
+      <p class="hero-sub">A Editora Revolute produz, registra e divulga os próprios títulos. Se você tem livraria, papelaria ou loja de presentes, a gente te manda o <span class="hl">catálogo</span> com as <span class="hl">condições de revenda</span> e cuida do <span class="hl">envio</span> dos livros.</p>
       <div class="hero-actions">
-        <a href="#" class="btn btn-primary" data-open-modal>Quero contar minha história</a>
-        <a href="#como-funciona" class="btn btn-outline">Ver como funciona</a>
+        <a href="#" class="btn btn-primary" data-open-modal>Quero revender os livros</a>
+        <a href="#titulos" class="btn btn-outline">Ver os títulos</a>
       </div>
     </div>
     <div class="hero-ticker" aria-hidden="true">
       <div class="hero-ticker-track">
-        <span>Entrevista</span>
-        <span>Redação</span>
-        <span>Design de capa</span>
-        <span>Registro da obra</span>
-        <span>Impressão</span>
-        <span>Lançamento</span>
-        <span>Tráfego pago</span>
-        <span>Entrevista</span>
-        <span>Redação</span>
-        <span>Design de capa</span>
-        <span>Registro da obra</span>
-        <span>Impressão</span>
-        <span>Lançamento</span>
-        <span>Tráfego pago</span>
-        <span>Entrevista</span>
-        <span>Redação</span>
-        <span>Design de capa</span>
-        <span>Registro da obra</span>
-        <span>Impressão</span>
-        <span>Lançamento</span>
-        <span>Tráfego pago</span>
-        <span>Entrevista</span>
-        <span>Redação</span>
-        <span>Design de capa</span>
-        <span>Registro da obra</span>
-        <span>Impressão</span>
-        <span>Lançamento</span>
-        <span>Tráfego pago</span>
-        <span>Entrevista</span>
-        <span>Redação</span>
-        <span>Design de capa</span>
-        <span>Registro da obra</span>
-        <span>Impressão</span>
-        <span>Lançamento</span>
-        <span>Tráfego pago</span>
-        <span>Entrevista</span>
-        <span>Redação</span>
-        <span>Design de capa</span>
-        <span>Registro da obra</span>
-        <span>Impressão</span>
-        <span>Lançamento</span>
-        <span>Tráfego pago</span>
-        <span>Entrevista</span>
-        <span>Redação</span>
-        <span>Design de capa</span>
-        <span>Registro da obra</span>
-        <span>Impressão</span>
-        <span>Lançamento</span>
-        <span>Tráfego pago</span>
-        <span>Entrevista</span>
-        <span>Redação</span>
-        <span>Design de capa</span>
-        <span>Registro da obra</span>
-        <span>Impressão</span>
-        <span>Lançamento</span>
-        <span>Tráfego pago</span>
+        <span>Ficção filosófica</span>
+        <span>Romance</span>
+        <span>ISBN e código de barras</span>
+        <span>Lançamento coordenado</span>
+        <span>Anúncios pagos</span>
+        <span>Envio pela editora</span>
+        <span>Ficção filosófica</span>
+        <span>Romance</span>
+        <span>ISBN e código de barras</span>
+        <span>Lançamento coordenado</span>
+        <span>Anúncios pagos</span>
+        <span>Envio pela editora</span>
+        <span>Ficção filosófica</span>
+        <span>Romance</span>
+        <span>ISBN e código de barras</span>
+        <span>Lançamento coordenado</span>
+        <span>Anúncios pagos</span>
+        <span>Envio pela editora</span>
+        <span>Ficção filosófica</span>
+        <span>Romance</span>
+        <span>ISBN e código de barras</span>
+        <span>Lançamento coordenado</span>
+        <span>Anúncios pagos</span>
+        <span>Envio pela editora</span>
+        <span>Ficção filosófica</span>
+        <span>Romance</span>
+        <span>ISBN e código de barras</span>
+        <span>Lançamento coordenado</span>
+        <span>Anúncios pagos</span>
+        <span>Envio pela editora</span>
+        <span>Ficção filosófica</span>
+        <span>Romance</span>
+        <span>ISBN e código de barras</span>
+        <span>Lançamento coordenado</span>
+        <span>Anúncios pagos</span>
+        <span>Envio pela editora</span>
+        <span>Ficção filosófica</span>
+        <span>Romance</span>
+        <span>ISBN e código de barras</span>
+        <span>Lançamento coordenado</span>
+        <span>Anúncios pagos</span>
+        <span>Envio pela editora</span>
+        <span>Ficção filosófica</span>
+        <span>Romance</span>
+        <span>ISBN e código de barras</span>
+        <span>Lançamento coordenado</span>
+        <span>Anúncios pagos</span>
+        <span>Envio pela editora</span>
       </div>
     </div>
   </header>
 </div>
 
-<!-- O PROBLEMA -->
-<section class="section-border">
-  <div class="wrap problem-grid">
-    <div class="reveal">
-      <p class="kicker">O problema</p>
-      <p class="statement">Tem gente com uma trajetória e tanto que nunca vai sentar sozinho pra escrever um livro. Falta tempo, falta o hábito de escrever, <em>falta saber por onde começar</em>.</p>
-      <p class="lede mt">Enquanto isso, a história fica só em conversa de bastidor, post solto ou palestra que ninguém registra. Nunca vira algo que a pessoa possa segurar na mão, dar de presente ou deixar como legado.</p>
-    </div>
-    <div class="problem-card reveal" aria-hidden="true">
-      <div class="problem-card-file">
-        <span class="problem-card-icon" aria-hidden="true">🎙️</span>
-        <div>
-          <p class="problem-card-name">entrevista-gravada.mp3</p>
-          <p class="problem-card-status">Só na sua cabeça, por enquanto</p>
-        </div>
-      </div>
-      <div class="problem-card-chips">
-        <span class="chip chip-1">Sem tempo pra escrever</span>
-        <span class="chip chip-2">Sem prática de redação</span>
-        <span class="chip chip-3">Sem estrutura</span>
-        <span class="chip chip-4">Sem plano de lançamento</span>
-      </div>
-      <div class="problem-card-progress">
-        <div class="problem-card-progress-label">
-          <span>Pronto pra virar livro</span>
-          <span>6%</span>
-        </div>
-        <div class="problem-card-progress-bar">
-          <div class="problem-card-progress-fill"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- COMO FUNCIONA (STACK CARDS) -->
-<section class="section-border" id="como-funciona">
+<!-- TITULOS -->
+<section class="section-border" id="titulos">
   <div class="wrap">
-    <p class="kicker reveal">Como funciona</p>
-    <h2 class="title reveal">Da conversa ao livro publicado, numa esteira só</h2>
-    <div class="stack-list">
-      <div class="stack-card">
-        <span class="num">1</span>
-        <div><h3>Conversa gravada</h3><p>Captamos sua história numa entrevista guiada, ou aproveitamos material que você já tem.</p></div>
-      </div>
-      <div class="stack-card">
-        <span class="num">2</span>
-        <div><h3>Redação do livro</h3><p>Transformamos o conteúdo em texto corrido, com a sua voz. Você acompanha e aprova capítulo por capítulo antes da gente seguir pro próximo.</p></div>
-      </div>
-      <div class="stack-card">
-        <span class="num">3</span>
-        <div><h3>Design e capa</h3><p>Projeto gráfico e diagramação pensados pro gênero e pro público do livro.</p></div>
-      </div>
-      <div class="stack-card">
-        <span class="num">4</span>
-        <div><h3>Registro</h3><p>Ficha catalográfica, código de barras e registro completo da obra, sem você ter que descobrir isso sozinho.</p></div>
-      </div>
-      <div class="stack-card">
-        <span class="num">5</span>
-        <div><h3>Impressão</h3><p>Sob demanda ou tiragem inicial, conforme o volume que faz sentido.</p></div>
-      </div>
-      <div class="stack-card">
-        <span class="num">6</span>
-        <div><h3>Lançamento e marketing</h3><p>Evento coordenado do início ao fim, e campanhas de tráfego pago rodando depois.</p></div>
-      </div>
-    </div>
-    <blockquote class="pull mt reveal">"Você não precisa saber escrever um livro. Precisa só ter uma história pra contar."</blockquote>
-  </div>
-</section>
-
-<!-- PRAZO -->
-<section class="section-border">
-  <div class="wrap reveal">
-    <p class="kicker">Quanto tempo leva</p>
-    <h2 class="title">Da conversa ao livro nas mãos, em cerca de 4 meses</h2>
-    <div class="timeline">
-      <div class="tnode">
-        <div class="tnode-bar"></div>
-        <h3>Primeiro mês</h3>
-        <p>Entrevista e captação de conteúdo.</p>
-      </div>
-      <div class="tnode">
-        <div class="tnode-bar"></div>
-        <h3>Segundo e terceiro mês</h3>
-        <p>Redação, revisão e design da capa.</p>
-      </div>
-      <div class="tnode">
-        <div class="tnode-bar"></div>
-        <h3>Quarto mês em diante</h3>
-        <p>Registro, lançamento e vendas.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- INVESTIMENTO -->
-<section class="section-border" id="investimento">
-  <div class="wrap reveal">
-    <p class="kicker">Investimento</p>
-    <div class="price-grid">
-      <div>
-        <h2 class="title">Um investimento sob medida pra transformar sua história em livro</h2>
-        <p class="lede">O valor final depende da extensão do conteúdo, do número de horas de entrevista necessárias e do formato de lançamento escolhido, por isso é fechado depois de uma conversa sobre a sua história específica. Como esse processo inclui a redação completa do livro, o investimento aqui é maior que o de quem já chega com o manuscrito pronto, mas isso significa menos trabalho pra você, não menos cuidado no resultado.</p>
-        <a href="#" class="btn btn-outline mt" data-open-modal>Quero um orçamento pro meu livro</a>
-      </div>
-      <div class="price-card">
-        <p class="kicker" style="background:rgba(255,255,255,.5)">O que está incluso</p>
-        <ul class="price-card-list">
-          <li>Entrevista e redação completa do livro</li>
-          <li>Leitura crítica e revisão</li>
-          <li>Design de capa e diagramação</li>
-          <li>Registro da obra e arquivo final pronto pra impressão</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROVA DE EXECUCAO - LIVROS PUBLICADOS -->
-<section class="section-border" id="livros">
-  <div class="wrap">
-    <p class="kicker reveal">Livros que já saíram da nossa esteira</p>
-    <h2 class="title reveal">Romance, ficção filosófica e uma coleção inteira: tudo tirado do papel pela Revolute</h2>
-    <p class="lede reveal">Gêneros diferentes, autores diferentes, a mesma esteira editorial: do texto ao livro impresso, registrado e à venda.</p>
+    <p class="kicker reveal">Títulos da editora</p>
+    <h2 class="title reveal">Dois lançamentos pra sua loja</h2>
+    <p class="lede reveal">Livros produzidos pela Revolute do texto à impressão, com ISBN e código de barras. Preço de repasse e condições vão direto no seu WhatsApp.</p>
 
     <div class="book-grid mt reveal">
       <article class="book-card">
@@ -292,10 +193,12 @@
           <h3 class="book-title">Quatro caras entram em um bar</h3>
           <p class="book-author">Gustavo Perin</p>
           <p class="book-desc">Platão, Aristóteles, Tomás de Aquino e Kant se encontram num bar fora do tempo e discutem verdade, fé, dever e liberdade.</p>
-          <ul class="book-tags">
-            <li>Leitura crítica</li><li>Capa</li><li>Registro e ISBN</li><li>Impressão</li><li>Lançamento</li>
-          </ul>
-          <a href="https://gustavoperin.editorarevolute.com.br/livro?utm_source=editorarevolute&amp;utm_medium=referral&amp;utm_campaign=portfolio" target="_blank" rel="noopener" class="btn btn-outline book-link">Ver o livro <span aria-hidden="true">→</span><span class="sr-only"> (abre em nova aba)</span></a>
+          <p class="book-audience"><strong>Pra quem:</strong> gosta de filosofia, literatura e perguntas que continuam depois da última página.</p>
+          <dl class="book-specs">
+            <div><dt>Páginas</dt><dd>156</dd></div>
+            <div><dt>ISBN</dt><dd>978-65-978410-0-4</dd></div>
+          </dl>
+          <a href="https://gustavoperin.editorarevolute.com.br/livro?utm_source=editorarevolute&amp;utm_medium=referral&amp;utm_campaign=catalogo_lojista" target="_blank" rel="noopener" class="btn btn-outline book-link">Página do leitor <span aria-hidden="true">→</span><span class="sr-only"> (abre em nova aba)</span></a>
         </div>
       </article>
       <article class="book-card">
@@ -305,45 +208,156 @@
           <h3 class="book-title">Uma cama para chamar de minha</h3>
           <p class="book-author">Brenda Rosso</p>
           <p class="book-desc">São 1h47 de novo. Um romance sobre maternidade, insônia e o que ninguém devolve.</p>
-          <ul class="book-tags">
-            <li>Capa e ilustrações</li><li>Diagramação</li><li>Registro e ISBN</li><li>Impressão</li><li>E-book Kindle</li>
-          </ul>
+          <p class="book-audience"><strong>Pra quem:</strong> lê romance contemporâneo e se reconhece em histórias sobre maternidade.</p>
+          <dl class="book-specs">
+            <div><dt>Páginas</dt><dd>204</dd></div>
+            <div><dt>Formato</dt><dd>14,8 × 21 cm</dd></div>
+            <div><dt>ISBN</dt><dd>978-65-02-45163-2</dd></div>
+          </dl>
         </div>
       </article>
-    </div>
-
-    <h3 class="collection-title reveal">Coleção Coragi: 14 volumes, do zero ao impresso</h3>
-    <p class="lede reveal">Coleção didática organizada por série escolar, da 1ª e 2ª Etapa ao 5º Ano, cada uma em dois volumes, com edição do aluno e edição do professor. Leitura crítica, design de capa, diagramação, registro e impressão, num projeto multi-volume do começo ao fim.</p>
-  </div>
-  <div class="gallery-wrap reveal" data-gallery>
-    <div class="gallery-track" data-gallery-track>
-      <img src="Assets/Livros/coragi/01-1a-etapa-vol1.webp" alt="Capa — Coragi 1ª Etapa, Volume 1: Pequenos Guardiões: Guardião do Corpo" width="240" height="240" loading="lazy" draggable="false">
-      <img src="Assets/Livros/coragi/02-1a-etapa-vol2.webp" alt="Capa — Coragi 1ª Etapa, Volume 2: Pequenos Guardiões: Minha Voz, Minha Força" width="240" height="240" loading="lazy" draggable="false">
-      <img src="Assets/Livros/coragi/03-2a-etapa-vol1.webp" alt="Capa — Coragi 2ª Etapa, Volume 1: Pequenos Guardiões: Detetive de Segredos" width="240" height="240" loading="lazy" draggable="false">
-      <img src="Assets/Livros/coragi/04-2a-etapa-vol2.webp" alt="Capa — Coragi 2ª Etapa, Volume 2: Pequenos Guardiões: Olho Vivo" width="240" height="240" loading="lazy" draggable="false">
-      <img src="Assets/Livros/coragi/05-1o-ano-vol1.webp" alt="Capa — Coragi 1º Ano, Volume 1: A Academia dos Pequenos Guardiões" width="240" height="240" loading="lazy" draggable="false">
-      <img src="Assets/Livros/coragi/06-1o-ano-vol2.webp" alt="Capa — Coragi 1º Ano, Volume 2: Guardiões da Coragem" width="240" height="240" loading="lazy" draggable="false">
-      <img src="Assets/Livros/coragi/07-2o-ano-vol1.webp" alt="Capa — Coragi 2º Ano, Volume 1: Guardiões do Meu Mundo" width="240" height="240" loading="lazy" draggable="false">
-      <img src="Assets/Livros/coragi/08-2o-ano-vol2.webp" alt="Capa — Coragi 2º Ano, Volume 2: Guardiões da Ajuda" width="240" height="240" loading="lazy" draggable="false">
-      <img src="Assets/Livros/coragi/09-3o-ano-vol1.webp" alt="Capa — Coragi 3º Ano, Volume 1: Guardiões do Mundo Digital" width="240" height="240" loading="lazy" draggable="false">
-      <img src="Assets/Livros/coragi/10-3o-ano-vol2.webp" alt="Capa — Coragi 3º Ano, Volume 2: Guardiões da Amizade" width="240" height="240" loading="lazy" draggable="false">
-      <img src="Assets/Livros/coragi/11-4o-ano-vol1.webp" alt="Capa — Coragi 4º Ano, Volume 1: Guardiões da Internet" width="240" height="240" loading="lazy" draggable="false">
-      <img src="Assets/Livros/coragi/12-4o-ano-vol2.webp" alt="Capa — Coragi 4º Ano, Volume 2: Guardiões do Equilíbrio" width="240" height="240" loading="lazy" draggable="false">
-      <img src="Assets/Livros/coragi/13-5o-ano-vol1.webp" alt="Capa — Coragi 5º Ano, Volume 1: Guardiões Além da Tela" width="240" height="240" loading="lazy" draggable="false">
-      <img src="Assets/Livros/coragi/14-5o-ano-vol2.webp" alt="Capa — Coragi 5º Ano, Volume 2: Guardiões das Escolhas Digitais" width="240" height="240" loading="lazy" draggable="false">
     </div>
   </div>
 </section>
 
-<!-- O QUE MUDA -->
+<!-- POR QUE REVENDER -->
+<section class="section-border" id="por-que">
+  <div class="wrap">
+    <p class="kicker reveal">Por que revender</p>
+    <h2 class="title reveal">O livro não chega desconhecido no seu balcão</h2>
+    <div class="reason-grid mt reveal">
+      <article class="reason-card">
+        <span class="reason-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path class="reason-wave reason-wave-1" d="M15.5 9.5a3.5 3.5 0 0 1 0 5"/><path class="reason-wave reason-wave-2" d="M18.5 7a7 7 0 0 1 0 10"/></svg>
+        </span>
+        <h3>Divulgação que continua depois do lançamento</h3>
+        <p>Cada título tem lançamento coordenado, página de venda e anúncios pagos rodando. Quem entra na sua loja pode já ter visto o livro.</p>
+      </article>
+      <article class="reason-card">
+        <span class="reason-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle class="reason-wheel" cx="7" cy="17.5" r="1.8"/><circle class="reason-wheel" cx="17" cy="17.5" r="1.8"/></svg>
+        </span>
+        <h3>Você fala direto com a editora</h3>
+        <p>Sem distribuidora no meio: quem produziu o livro é quem atende o seu pedido e envia os exemplares pra sua loja.</p>
+      </article>
+      <article class="reason-card">
+        <span class="reason-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 6v12M7 6v12M10 6v12M13 6v12M17 6v12M20 6v12"/><path class="reason-scan" d="M2 12h20" stroke-width="1.4"/></svg>
+        </span>
+        <h3>Pronto pra cadastrar no seu sistema</h3>
+        <p>Todos os títulos têm ISBN e código de barras. O livro chega e vai direto pro cadastro e pra prateleira.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="section-border" id="como-funciona">
+  <div class="wrap reveal">
+    <p class="kicker">Como funciona</p>
+    <h2 class="title">Do primeiro contato ao livro na prateleira</h2>
+    <div class="timeline">
+      <div class="tnode">
+        <div class="tnode-bar"></div>
+        <h3>1. Você chama a gente</h3>
+        <p>Deixa seus dados e a conversa continua no WhatsApp.</p>
+      </div>
+      <div class="tnode">
+        <div class="tnode-bar"></div>
+        <h3>2. Recebe o catálogo</h3>
+        <p>Preço de repasse, venda sugerida e condições, só pra quem revende.</p>
+      </div>
+      <div class="tnode">
+        <div class="tnode-bar"></div>
+        <h3>3. Faz o pedido</h3>
+        <p>A editora separa e envia os livros pra sua loja.</p>
+      </div>
+    </div>
+    <a href="#" class="btn btn-primary mt" data-open-modal>Quero receber o catálogo</a>
+  </div>
+</section>
+
+<!-- TAMBEM PRODUZIMOS - CORAGI -->
+<section class="section-border" id="livros">
+  <div class="wrap">
+    <p class="kicker reveal">Também saiu da nossa esteira</p>
+    <h2 class="title reveal">Coleção Coragi: 14 volumes, do zero ao impresso</h2>
+    <p class="lede reveal">Coleção didática organizada por série escolar, da 1ª e 2ª Etapa ao 5º Ano, cada uma em dois volumes, com edição do aluno e edição do professor. Leitura crítica, design de capa, diagramação, registro e impressão, num projeto multi-volume do começo ao fim.</p>
+  </div>
+<div class="wrap gallery-controls">
+    <button type="button" class="gallery-toggle" data-gallery-toggle aria-pressed="false">
+      <svg class="icon-pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><rect x="3" y="2" width="3" height="10" rx="1" fill="currentColor"/><rect x="8" y="2" width="3" height="10" rx="1" fill="currentColor"/></svg>
+      <svg class="icon-play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5v9a.6.6 0 0 0 .9.5l7-4.5a.6.6 0 0 0 0-1l-7-4.5a.6.6 0 0 0-.9.5z" fill="currentColor"/></svg>
+      <span data-gallery-toggle-label>Pausar capas</span>
+    </button>
+  </div>
+  <div class="gallery-wrap reveal" data-gallery>
+    <div class="gallery-track" data-gallery-track>
+      <img src="Assets/Livros/coragi/01-1a-etapa-vol1.webp" srcset="Assets/Livros/coragi/01-1a-etapa-vol1-240.webp 240w, Assets/Livros/coragi/01-1a-etapa-vol1.webp 480w" sizes="240px" alt="Capa — Coragi 1ª Etapa, Volume 1: Pequenos Guardiões: Guardião do Corpo" width="240" height="240" loading="lazy" draggable="false">
+      <img src="Assets/Livros/coragi/02-1a-etapa-vol2.webp" srcset="Assets/Livros/coragi/02-1a-etapa-vol2-240.webp 240w, Assets/Livros/coragi/02-1a-etapa-vol2.webp 480w" sizes="240px" alt="Capa — Coragi 1ª Etapa, Volume 2: Pequenos Guardiões: Minha Voz, Minha Força" width="240" height="240" loading="lazy" draggable="false">
+      <img src="Assets/Livros/coragi/03-2a-etapa-vol1.webp" srcset="Assets/Livros/coragi/03-2a-etapa-vol1-240.webp 240w, Assets/Livros/coragi/03-2a-etapa-vol1.webp 480w" sizes="240px" alt="Capa — Coragi 2ª Etapa, Volume 1: Pequenos Guardiões: Detetive de Segredos" width="240" height="240" loading="lazy" draggable="false">
+      <img src="Assets/Livros/coragi/04-2a-etapa-vol2.webp" srcset="Assets/Livros/coragi/04-2a-etapa-vol2-240.webp 240w, Assets/Livros/coragi/04-2a-etapa-vol2.webp 480w" sizes="240px" alt="Capa — Coragi 2ª Etapa, Volume 2: Pequenos Guardiões: Olho Vivo" width="240" height="240" loading="lazy" draggable="false">
+      <img src="Assets/Livros/coragi/05-1o-ano-vol1.webp" srcset="Assets/Livros/coragi/05-1o-ano-vol1-240.webp 240w, Assets/Livros/coragi/05-1o-ano-vol1.webp 480w" sizes="240px" alt="Capa — Coragi 1º Ano, Volume 1: A Academia dos Pequenos Guardiões" width="240" height="240" loading="lazy" draggable="false">
+      <img src="Assets/Livros/coragi/06-1o-ano-vol2.webp" srcset="Assets/Livros/coragi/06-1o-ano-vol2-240.webp 240w, Assets/Livros/coragi/06-1o-ano-vol2.webp 480w" sizes="240px" alt="Capa — Coragi 1º Ano, Volume 2: Guardiões da Coragem" width="240" height="240" loading="lazy" draggable="false">
+      <img src="Assets/Livros/coragi/07-2o-ano-vol1.webp" srcset="Assets/Livros/coragi/07-2o-ano-vol1-240.webp 240w, Assets/Livros/coragi/07-2o-ano-vol1.webp 480w" sizes="240px" alt="Capa — Coragi 2º Ano, Volume 1: Guardiões do Meu Mundo" width="240" height="240" loading="lazy" draggable="false">
+      <img src="Assets/Livros/coragi/08-2o-ano-vol2.webp" srcset="Assets/Livros/coragi/08-2o-ano-vol2-240.webp 240w, Assets/Livros/coragi/08-2o-ano-vol2.webp 480w" sizes="240px" alt="Capa — Coragi 2º Ano, Volume 2: Guardiões da Ajuda" width="240" height="240" loading="lazy" draggable="false">
+      <img src="Assets/Livros/coragi/09-3o-ano-vol1.webp" srcset="Assets/Livros/coragi/09-3o-ano-vol1-240.webp 240w, Assets/Livros/coragi/09-3o-ano-vol1.webp 480w" sizes="240px" alt="Capa — Coragi 3º Ano, Volume 1: Guardiões do Mundo Digital" width="240" height="240" loading="lazy" draggable="false">
+      <img src="Assets/Livros/coragi/10-3o-ano-vol2.webp" srcset="Assets/Livros/coragi/10-3o-ano-vol2-240.webp 240w, Assets/Livros/coragi/10-3o-ano-vol2.webp 480w" sizes="240px" alt="Capa — Coragi 3º Ano, Volume 2: Guardiões da Amizade" width="240" height="240" loading="lazy" draggable="false">
+      <img src="Assets/Livros/coragi/11-4o-ano-vol1.webp" srcset="Assets/Livros/coragi/11-4o-ano-vol1-240.webp 240w, Assets/Livros/coragi/11-4o-ano-vol1.webp 480w" sizes="240px" alt="Capa — Coragi 4º Ano, Volume 1: Guardiões da Internet" width="240" height="240" loading="lazy" draggable="false">
+      <img src="Assets/Livros/coragi/12-4o-ano-vol2.webp" srcset="Assets/Livros/coragi/12-4o-ano-vol2-240.webp 240w, Assets/Livros/coragi/12-4o-ano-vol2.webp 480w" sizes="240px" alt="Capa — Coragi 4º Ano, Volume 2: Guardiões do Equilíbrio" width="240" height="240" loading="lazy" draggable="false">
+      <img src="Assets/Livros/coragi/13-5o-ano-vol1.webp" srcset="Assets/Livros/coragi/13-5o-ano-vol1-240.webp 240w, Assets/Livros/coragi/13-5o-ano-vol1.webp 480w" sizes="240px" alt="Capa — Coragi 5º Ano, Volume 1: Guardiões Além da Tela" width="240" height="240" loading="lazy" draggable="false">
+      <img src="Assets/Livros/coragi/14-5o-ano-vol2.webp" srcset="Assets/Livros/coragi/14-5o-ano-vol2-240.webp 240w, Assets/Livros/coragi/14-5o-ano-vol2.webp 480w" sizes="240px" alt="Capa — Coragi 5º Ano, Volume 2: Guardiões das Escolhas Digitais" width="240" height="240" loading="lazy" draggable="false">
+    </div>
+  </div>
+</section>
+
+<!-- CTA LOJISTA -->
 <section class="cta-band">
   <div class="cta-band-image" aria-hidden="true"></div>
   <div class="cta-band-bg" aria-hidden="true"></div>
   <div class="wrap cta-band-inner reveal">
-    <p class="kicker kicker-dark">O que muda</p>
-    <h2 class="title cta-band-title">Livro publicado não é o fim: é o ativo começando a trabalhar</h2>
-    <p class="lede cta-band-lede">A Editora Revolute não entrega o arquivo e some. Depois do lançamento, continua rodando as campanhas, os criativos e a página de vendas, porque livro parado na estante não vende, livro com estratégia por trás, sim.</p>
-    <a href="#" class="btn btn-primary mt" data-open-modal>Quero transformar minha história em livro</a>
+    <p class="kicker kicker-dark">Pra sua loja</p>
+    <h2 class="title cta-band-title">Quer esses títulos na sua prateleira?</h2>
+    <p class="lede cta-band-lede">Deixa seu contato que a gente te manda o catálogo com as condições de revenda pelo WhatsApp. Sem compromisso.</p>
+    <a href="#" class="btn btn-primary mt" data-open-modal>Quero o catálogo de revenda</a>
+  </div>
+</section>
+
+<!-- PERGUNTAS -->
+<section class="section-border" id="perguntas">
+  <div class="wrap faq-wrap">
+    <p class="kicker reveal">Perguntas frequentes</p>
+    <h2 class="title reveal">O que o lojista costuma perguntar</h2>
+    <div class="faq-list mt reveal">
+      <details class="faq-item">
+        <summary>Por que o preço não aparece no site?</summary>
+        <p>Preço de repasse é só pra quem revende. A gente envia o catálogo com valores e condições direto no seu WhatsApp.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Quem envia os livros?</summary>
+        <p>A própria Editora Revolute. Você faz o pedido com a gente e recebe os livros na sua loja, sem distribuidora no meio.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Sou leitor. Posso comprar um exemplar por aqui?</summary>
+        <p>Esta página é pra lojistas. Cada livro tem a própria página de venda pro leitor, como a de <a href="https://gustavoperin.editorarevolute.com.br/livro?utm_source=editorarevolute&amp;utm_medium=referral&amp;utm_campaign=faq_leitor" target="_blank" rel="noopener">Quatro caras entram em um bar<span class="sr-only"> (abre em nova aba)</span></a>.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Vocês publicam livros de outros autores?</summary>
+        <p>Sim. Se você já tem o texto pronto ou quase, a gente cuida da leitura crítica, da capa, do registro, da impressão e do lançamento. <a href="/publique">Veja como funciona a publicação</a>.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- PARA AUTORES -->
+<section class="section-border">
+  <div class="wrap authors-band reveal">
+    <div>
+      <p class="kicker">Para autores</p>
+      <h2 class="title">Tem um livro pronto na gaveta?</h2>
+      <p class="lede">A gente cuida da leitura crítica, da capa, do registro, da impressão e do lançamento, do mesmo jeito que fez com os títulos acima.</p>
+    </div>
+    <a href="/publique" class="btn btn-outline">Conhecer a publicação <span aria-hidden="true">→</span></a>
   </div>
 </section>
 
@@ -351,8 +365,8 @@
 <section class="section-border">
   <div class="wrap quem-somos reveal">
     <p class="kicker">Quem somos</p>
-    <h2 class="title">Uma editora que conduz o processo do zero, da conversa ao livro nas mãos</h2>
-    <p class="lede">A Editora Revolute nasceu pra resolver o que trava a maioria das pessoas com uma história pra contar: a falta de tempo pra escrever. Cuidamos da entrevista, da redação, do design de capa, do registro da obra, da impressão e da coordenação do lançamento, com o rigor editorial que a sua história merece.</p>
+    <h2 class="title">Uma editora que publica e também divulga</h2>
+    <p class="lede">A Editora Revolute nasceu dentro da Revolute, que trabalha com estratégia, criação e lançamentos. Por isso cada título nosso sai da gráfica com plano de divulgação: lançamento, página de venda e anúncios pagos.</p>
     <a href="https://www.instagram.com/revolute_editora" target="_blank" rel="noopener" class="btn btn-outline mt">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <rect x="3" y="3" width="18" height="18" rx="5"></rect>
@@ -368,19 +382,20 @@
 <footer class="site-footer">
   <div class="wrap footer-grid">
     <div class="footer-about">
-      <img src="Assets/Marca/Logotipo - Revolute Editora.png" alt="Editora Revolute" class="footer-logo">
-      <p>Estratégia, comunicação, criação e lançamentos, agora também transformando histórias em livros publicados.</p>
+      <img src="Assets/Marca/logotipo-revolute-editora.svg" width="857" height="267" alt="Editora Revolute" class="footer-logo">
+      <p>Editora de Sorocaba que produz, registra e divulga os próprios títulos.</p>
     </div>
     <div class="footer-col">
       <p class="footer-heading">Navegação</p>
+      <a href="#titulos">Títulos</a>
       <a href="#como-funciona">Como funciona</a>
-      <a href="#investimento">Investimento</a>
-      <a href="#livros">Cases</a>
+      <a href="#perguntas">Perguntas</a>
+      <a href="/publique">Publique seu livro</a>
     </div>
     <div class="footer-col">
       <p class="footer-heading">Fale com a gente</p>
-      <a href="https://wa.me/5515981828332?text=Ol%C3%A1%21%20Vi%20a%20p%C3%A1gina%20da%20Editora%20Revolute%20e%20tenho%20uma%20d%C3%BAvida." target="_blank" rel="noopener">Tirar dúvidas</a>
-      <a href="#" data-open-modal>Pedir orçamento</a>
+      <a href="https://wa.me/5515981828332?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Editora%20Revolute%20e%20tenho%20uma%20d%C3%BAvida." target="_blank" rel="noopener">Tirar dúvidas</a>
+      <a href="#" data-open-modal>Pedir o catálogo</a>
     </div>
   </div>
   <div class="wrap footer-bottom">
@@ -393,22 +408,29 @@
 <div class="modal-overlay" data-modal-overlay hidden>
   <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <button class="modal-close" type="button" data-close-modal aria-label="Fechar">×</button>
-    <p class="kicker">Vamos conversar sobre a sua história</p>
-    <h3 id="modal-title" class="modal-title">Deixe seus dados que a Editora Revolute te chama no WhatsApp</h3>
-    <form data-lead-form novalidate>
+    <p class="kicker">Catálogo de revenda</p>
+    <h3 id="modal-title" class="modal-title">Deixe seus dados que a Editora Revolute te manda o catálogo no WhatsApp</h3>
+    <form data-lead-form data-interesse="revenda" novalidate>
       <label class="field">
         <span>Nome</span>
-        <input type="text" name="nome" required autocomplete="name">
+        <input type="text" name="nome" required autocomplete="name" autocapitalize="words" enterkeyhint="next" aria-describedby="erro-nome">
+        <small class="field-msg" id="erro-nome" data-field-error="nome" hidden>Escreve seu nome, por favor.</small>
+      </label>
+      <label class="field">
+        <span>Loja <em class="field-optional">(opcional)</em></span>
+        <input type="text" name="loja" autocomplete="organization" autocapitalize="words" enterkeyhint="next" maxlength="120">
       </label>
       <label class="field">
         <span>E-mail</span>
-        <input type="email" name="email" required autocomplete="email">
+        <input type="email" name="email" required autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" aria-describedby="erro-email">
+        <small class="field-msg" id="erro-email" data-field-error="email" hidden>Confere o e-mail: parece que falta alguma coisa.</small>
       </label>
       <label class="field">
         <span>Telefone</span>
-        <input type="tel" name="telefone" required autocomplete="tel" placeholder="(15) 99999-9999">
+        <input type="tel" name="telefone" required autocomplete="tel" inputmode="tel" enterkeyhint="send" placeholder="(15) 99999-9999" maxlength="16" aria-describedby="erro-telefone">
+        <small class="field-msg" id="erro-telefone" data-field-error="telefone" hidden>Coloca o WhatsApp com DDD, tipo (15) 99999-9999.</small>
       </label>
-      <p class="field-error" data-form-error hidden>Preenche todos os campos certinho pra eu te chamar no WhatsApp.</p>
+      <p class="field-error" data-form-error role="alert" hidden>Falta ajustar um campo ali em cima pra gente te chamar no WhatsApp.</p>
       <p class="consent">Ao enviar, você concorda com a nossa <a href="/privacidade" target="_blank" rel="noopener">Política de Privacidade</a>.</p>
       <button type="submit" class="btn btn-primary btn-block">Enviar e continuar no WhatsApp</button>
     </form>

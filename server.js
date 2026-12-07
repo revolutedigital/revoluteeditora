@@ -39,18 +39,21 @@ const indexTemplate = fs.readFileSync(path.join(__dirname, 'index.html'), 'utf8'
 const bioTemplate = fs.readFileSync(path.join(__dirname, 'bio.html'), 'utf8');
 const privacidadeTemplate = fs.readFileSync(path.join(__dirname, 'privacidade.html'), 'utf8');
 const catalogoTemplate = fs.readFileSync(path.join(__dirname, 'catalogo.html'), 'utf8');
+const publiqueTemplate = fs.readFileSync(path.join(__dirname, 'publique.html'), 'utf8');
 
 // Muda a cada deploy (o processo reinicia no Railway), então vira query
 // string nos links de CSS/JS (?v=...) — invalida cache da Cloudflare e do
 // navegador automaticamente a cada atualização, sem precisar de purge manual.
 const ASSET_VERSION = Date.now();
 
-// Pixel da Meta: o id (público) vem do Railway; sem ele a página sai sem pixel, e o envio server-side também fica desligado.
+// Pixel da Meta: o id (público) vem do Railway. A fila do fbq (init, PageView, Lead) existe desde o início, mas o
+// fbevents.js (~210 KB, ~290 ms de CPU no celular) só baixa depois do load/ocioso ou na primeira interação.
+// sem ele a página sai sem pixel, e o envio server-side também fica desligado.
 const META_PIXEL_ID = /^\d{10,20}$/.test(process.env.META_PIXEL_ID || '') ? process.env.META_PIXEL_ID : null;
 const META_CAPI_TOKEN = process.env.META_CAPI_TOKEN || null;
 const META_TEST_EVENT_CODE = process.env.META_TEST_EVENT_CODE || null;
 const metaPixelSnippet = META_PIXEL_ID
-  ? `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${META_PIXEL_ID}');fbq('track','PageView');</script>\n<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1"></noscript>`
+  ? `<script>!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];function l(){if(l.d)return;l.d=1;t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}f.addEventListener('load',function(){f.requestIdleCallback?f.requestIdleCallback(l,{timeout:2500}):setTimeout(l,1500)});['pointerdown','keydown','touchstart'].forEach(function(x){f.addEventListener(x,l,{once:!0,passive:!0})})}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init','${META_PIXEL_ID}');fbq('track','PageView');</script>\n<noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=${META_PIXEL_ID}&ev=PageView&noscript=1"></noscript>`
   : '';
 if (!META_PIXEL_ID) console.warn('[meta] META_PIXEL_ID não configurado — página sem Pixel e sem Conversions API.');
 else if (!META_CAPI_TOKEN) console.warn('[meta] META_CAPI_TOKEN não configurado — Lead só pelo Pixel (sem Conversions API).');
@@ -108,6 +111,11 @@ app.get(['/bio', '/bio.html'], (req, res) => {
 });
 
 // Política de privacidade: é a página que o modal do site e o formulário de anúncios da Meta apontam.
+// Oferta pra autor com texto pronto (a home fala com lojista).
+app.get(['/publique', '/publique.html'], (req, res) => {
+  res.type('html').send(renderTemplate(publiqueTemplate, req));
+});
+
 app.get(['/privacidade', '/privacidade.html'], (req, res) => {
   res.type('html').send(renderTemplate(privacidadeTemplate, req));
 });
@@ -142,6 +150,11 @@ app.get('/sitemap.xml', (req, res) => {
     '    <priority>1.0</priority>',
     '  </url>',
     '  <url>',
+    `    <loc>${siteUrl}/publique</loc>`,
+    '    <changefreq>monthly</changefreq>',
+    '    <priority>0.8</priority>',
+    '  </url>',
+    '  <url>',
     `    <loc>${siteUrl}/privacidade</loc>`,
     '    <changefreq>yearly</changefreq>',
     '    <priority>0.2</priority>',
@@ -161,6 +174,14 @@ app.use('/Assets', express.static(path.join(__dirname, 'Assets'), { maxAge: '7d'
 app.use(express.static(path.join(__dirname), { extensions: ['html'], index: false, maxAge: '1h' }));
 
 const texto = (valor, max = 200) => String(valor || '').trim().slice(0, max);
+
+// Quem preencheu o formulário: lojista (home) ou autor (/publique). Valor fora da lista vira "publicar", que era o
+// único formulário antes da separação. O rótulo vai no assunto do e-mail e no content_name do Lead da Meta.
+const INTERESSES = {
+  revenda: { assunto: 'Revenda (lojista)', descricao: 'pedido de catálogo de revenda', evento: 'Revenda' },
+  publicar: { assunto: 'Publicação (autor)', descricao: 'interesse em publicar um livro', evento: 'Publicação' },
+};
+const interesseDoLead = (valor) => (Object.hasOwn(INTERESSES, valor) ? INTERESSES[valor] : INTERESSES.publicar);
 const OPCOES_UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid', 'gclid'];
 
 function origemDoLead(corpo) {
@@ -181,6 +202,8 @@ app.post('/api/contato', async (req, res) => {
   const nome = texto(req.body?.nome, 120);
   const email = texto(req.body?.email, 160);
   const telefone = texto(req.body?.telefone, 40);
+  const loja = texto(req.body?.loja, 120);
+  const interesse = interesseDoLead(req.body?.interesse);
 
   if (!nome || !email || !telefone) {
     res.status(400).json({ ok: false, error: 'Preencha nome, e-mail e telefone.' });
@@ -193,7 +216,7 @@ app.post('/api/contato', async (req, res) => {
   }
 
   // As duas saídas são independentes: e-mail fora do ar não pode perder o evento da Meta, e vice-versa.
-  const [email_, meta] = await Promise.all([enviarEmail({ nome, email, telefone, origem: origemDoLead(req.body) }), enviarLeadParaMeta(req, { nome, email, telefone })]);
+  const [email_, meta] = await Promise.all([enviarEmail({ nome, email, telefone, loja, interesse, origem: origemDoLead(req.body) }), enviarLeadParaMeta(req, { nome, email, telefone, interesse })]);
   if (!email_.ok && !meta.ok) {
     res.status(502).json({ ok: false, error: 'Falha ao registrar o contato.', email: email_.ok, meta: meta.ok });
     return;
@@ -256,27 +279,29 @@ app.post('/api/pedido-catalogo', async (req, res) => {
   }
 });
 
-async function enviarEmail({ nome, email, telefone, origem }) {
+async function enviarEmail({ nome, email, telefone, loja, interesse, origem }) {
   if (!mailerReady) return { ok: false };
   try {
     await transporter.sendMail({
-      from: `"LP História vira Livro" <${SMTP_USER}>`,
+      from: `"Site Editora Revolute" <${SMTP_USER}>`,
       to: MAIL_TO,
       cc: MAIL_CC.length ? MAIL_CC : undefined,
       replyTo: email,
-      subject: 'Novo contato — LP História vira Livro (Editora Revolute)',
+      subject: `Novo contato — ${interesse.assunto} — Editora Revolute`,
       text: [
-        'Novo contato recebido pelo formulário "Sua história vira livro" da Editora Revolute.',
+        `Novo contato pelo site da Editora Revolute: ${interesse.descricao}.`,
         '',
         `Nome: ${nome}`,
+        ...(loja ? [`Loja: ${loja}`] : []),
         `E-mail: ${email}`,
         `Telefone: ${telefone}`,
         ...(origem.length ? ['', 'Origem do clique:', ...origem] : []),
       ].join('\n'),
       html: `
-        <p>Novo contato recebido pelo formulário "Sua história vira livro" da Editora Revolute.</p>
+        <p>Novo contato pelo site da Editora Revolute: ${escapeHtml(interesse.descricao)}.</p>
         <ul>
           <li><strong>Nome:</strong> ${escapeHtml(nome)}</li>
+          ${loja ? `<li><strong>Loja:</strong> ${escapeHtml(loja)}</li>` : ''}
           <li><strong>E-mail:</strong> ${escapeHtml(email)}</li>
           <li><strong>Telefone:</strong> ${escapeHtml(telefone)}</li>
         </ul>
@@ -291,7 +316,7 @@ async function enviarEmail({ nome, email, telefone, origem }) {
 }
 
 // Lead na Conversions API, com o mesmo event_id do Pixel do navegador (a Meta conta um só).
-async function enviarLeadParaMeta(req, { nome, email, telefone }) {
+async function enviarLeadParaMeta(req, { nome, email, telefone, interesse }) {
   if (!META_PIXEL_ID || !META_CAPI_TOKEN) return { ok: false };
   const siteUrl = `${req.protocol}://${req.get('host')}/`;
   const evento = montarEventoLead({
@@ -306,6 +331,7 @@ async function enviarLeadParaMeta(req, { nome, email, telefone }) {
     fbc: req.body?.fbc,
     ip: req.get('cf-connecting-ip') || req.ip,
     userAgent: req.get('user-agent'),
+    contentName: interesse.evento,
   });
   const retorno = await enviarEvento({ pixelId: META_PIXEL_ID, token: META_CAPI_TOKEN, testEventCode: META_TEST_EVENT_CODE }, evento);
   // Sem dado pessoal no log: só o id do evento e o resultado.
