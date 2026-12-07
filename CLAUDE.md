@@ -6,7 +6,7 @@ Site da Editora Revolute em produção em **https://editorarevolute.com.br** (ve
 - **Oferta:** quem tem uma história mas não tem manuscrito nem tempo pra escrever. A Editora faz entrevista guiada → redação completa → leitura crítica → design de capa → registro da obra → impressão → lançamento → marketing pós-lançamento. Prazo comunicado: ~4 meses.
 - **Público:** especialistas, profissionais liberais e empresários que querem o livro como ativo de autoridade (o CTA final trata o livro como "ativo começando a trabalhar").
 - **Preço:** não aparece na página. A seção `#investimento` vende "sob medida" e leva ao orçamento. Não inventar valor.
-- **Prova real usada na LP:** a coleção Coragi (14 volumes didáticos, do zero ao impresso), com capas em `Assets/Capas - Coragi/`, e a seção `#marcas` com nomes reais de clientes. Essa é a vitrine da própria Editora, então nomes autorizados podem aparecer. Não acrescentar nome, número ou depoimento sem confirmação do Igor.
+- **Prova real usada na LP:** a seção `#livros` (cards de "Quatro caras entram em um bar", de Gustavo Perin, e "Uma cama para chamar de minha", de Brenda Rosso, mais a coleção Coragi, 14 volumes didáticos, do zero ao impresso), com capas em `Assets/Livros/` (Coragi em `Assets/Livros/coragi/`), e a seção `#marcas` com nomes reais de clientes. Essa é a vitrine da própria Editora, então nomes autorizados podem aparecer. Não acrescentar nome, número ou depoimento sem confirmação do Igor.
 - **Tom:** informal e próximo, sempre na 2ª pessoa ("Você tem a história. A gente escreve o livro.").
 
 ## Conversão
