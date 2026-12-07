@@ -486,8 +486,46 @@ blockquote.pull {
 .quem-somos { text-align: center; }
 .quem-somos .lede { max-width: 640px; margin: 0 auto; }
 
+/* ---------- Livros publicados ---------- */
+.book-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+  gap: 20px;
+}
+.book-card {
+  display: flex;
+  gap: clamp(18px, 2.5vw, 28px);
+  align-items: flex-start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: clamp(18px, 2.5vw, 28px);
+  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+}
+.book-card:hover { transform: translateY(-4px); border-color: var(--orange); box-shadow: 0 16px 28px -18px rgba(36, 28, 20, .25); }
+.book-cover {
+  flex: 0 0 auto;
+  width: clamp(112px, 12vw, 160px);
+  height: auto;
+  border-radius: var(--radius-sm);
+  box-shadow: 0 16px 32px -14px rgba(36, 28, 20, .45);
+}
+.book-info { min-width: 0; }
+.book-meta { margin: 0 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--text-muted); }
+.book-status { color: var(--orange); }
+.book-title { margin: 0; font-size: clamp(19px, 1.8vw, 23px); line-height: 1.2; color: var(--text); }
+.book-author { margin: 4px 0 0; font-size: 15px; font-weight: 600; color: var(--text); }
+.book-desc { margin: 12px 0 0; font-size: 15px; line-height: 1.6; color: var(--text-muted); }
+.book-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 16px 0 0; padding: 0; }
+.book-tags li { font-size: 12px; font-weight: 600; color: var(--text); background: var(--bg-tint); border-radius: var(--radius-pill); padding: 4px 11px; }
+@media (max-width: 480px) {
+  .book-card { flex-direction: column; }
+  .book-cover { width: 132px; }
+}
+.collection-title { margin: clamp(48px, 6vw, 72px) 0 12px; font-size: clamp(22px, 2.4vw, 28px); line-height: 1.2; color: var(--text); }
+
 /* ---------- Coragi gallery ---------- */
-#coragi { overflow-x: hidden; }
+#livros { overflow-x: hidden; }
 .gallery-wrap { width: 100%; overflow-x: auto; overflow-y: hidden; margin-top: 32px; cursor: grab; scrollbar-width: none; }
 .gallery-wrap::-webkit-scrollbar { display: none; }
 .gallery-wrap:active { cursor: grabbing; }
