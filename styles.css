@@ -360,12 +360,18 @@ section { padding: clamp(40px, 6vw, 72px) 0; position: relative; }
 }
 .book3d-front { --base-ry: 32deg; left: 12%; height: 92%; z-index: 2; }
 .book3d-back { --base-ry: 26deg; right: 9%; height: 78%; bottom: 22%; z-index: 1; }
-/* Coragi (capa quadrada) na frente, no canto de baixo à direita: cobre só a foto da capa da Brenda, nunca um título. */
-.book3d-coragi { --base-ry: 22deg; aspect-ratio: 1 / 1; right: 1%; bottom: 0; height: 46%; z-index: 3; }
+/* Coragi (capas quadradas): três volumes em leque no canto de baixo à direita, pra mostrar que a coleção é grande.
+   Cobrem só a parte de baixo das capas (a foto da Brenda, a moldura do Perin), nunca um título. */
+.book3d-coragi { --base-ry: 22deg; aspect-ratio: 1 / 1; height: 40%; }
+.book3d-coragi-1 { right: 0; bottom: 0; z-index: 5; }
+.book3d-coragi-2 { --base-ry: 18deg; right: 10%; bottom: 8%; z-index: 4; }
+.book3d-coragi-3 { --base-ry: 14deg; right: 19%; bottom: 16%; height: 34%; z-index: 3; }
 @media (prefers-reduced-motion: no-preference) {
   .book3d-front { animation: book-float 6s ease-in-out infinite alternate; }
   .book3d-back { animation: book-float 7s ease-in-out -2.5s infinite alternate; }
-  .book3d-coragi { animation: book-float 5.5s ease-in-out -1.2s infinite alternate; }
+  .book3d-coragi-1 { animation: book-float 5.5s ease-in-out -1.2s infinite alternate; }
+  .book3d-coragi-2 { animation: book-float 6.5s ease-in-out -3.4s infinite alternate; }
+  .book3d-coragi-3 { animation: book-float 7.5s ease-in-out -.6s infinite alternate; }
 }
 @keyframes book-float { from { translate: 0 0; } to { translate: 0 -12px; } }
 /* No celular a faixa de etiquetas sai: os livros já ocupam esse espaço visual. Tela baixa demais: livros saem também. */
@@ -388,7 +394,7 @@ section { padding: clamp(40px, 6vw, 72px) 0; position: relative; }
   .hero-books { height: auto; aspect-ratio: 5 / 4; width: min(100%, 720px, calc(62vh * 1.25)); justify-self: center; margin-top: 0; }
   .book3d-front { left: 4%; }
   .book3d-back { right: 0; }
-  .book3d-coragi { right: -2%; }
+  .book3d-coragi-1 { right: -2%; }
 }
 @media (min-width: 1440px) {
   .hero-split { grid-template-columns: 1fr 1fr; }
