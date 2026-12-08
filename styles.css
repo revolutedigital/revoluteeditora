@@ -76,7 +76,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; } /* 76px = nav fixa: a âncora não esconde o começo da seção atrás dela */
 
 body {
   margin: 0;
@@ -194,6 +194,42 @@ nav {
 }
 .nav-links a:hover { background: var(--bg-tint); color: var(--text); }
 @media (min-width: 860px) { .nav-links { display: flex; } }
+
+/* ---------- Menu no celular (< 860px) ----------
+   Mesmos links da nav do desktop, num painel que abre logo abaixo da pílula. Sem backdrop-filter no painel: dentro de
+   um pai que já tem backdrop-filter (a pílula), o desfoque do filho não pega a página, então o fundo é quase opaco. */
+.nav-pill { position: relative; }
+.nav-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.nav-toggle { display: none; }
+@media (max-width: 859px) {
+  .nav-toggle {
+    position: relative; display: inline-flex; align-items: center; justify-content: center; flex: none;
+    width: 42px; height: 42px; padding: 0; border-radius: var(--radius-pill); cursor: pointer;
+    background: var(--surface); border: 1px solid var(--border-strong); color: var(--text);
+    transition: background var(--transition), border-color var(--transition);
+  }
+  .nav-toggle:hover { border-color: var(--orange); background: var(--orange-light); }
+  .nav-toggle:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; }
+  .nav-toggle span { position: absolute; width: 18px; height: 2px; border-radius: 2px; background: currentColor; transition: transform 250ms cubic-bezier(.2, .7, .3, 1); }
+  .nav-toggle span:nth-child(1) { transform: translateY(-4px); }
+  .nav-toggle span:nth-child(2) { transform: translateY(4px); }
+  nav.is-open .nav-toggle span:nth-child(1) { transform: rotate(45deg); }
+  nav.is-open .nav-toggle span:nth-child(2) { transform: rotate(-45deg); }
+
+  .nav-links {
+    display: flex; flex-direction: column; align-items: stretch; gap: 2px;
+    position: absolute; top: calc(100% + 8px); left: 0; right: 0; padding: 8px;
+    background: rgba(255, 252, 246, .98); border: 1px solid var(--border); border-radius: var(--radius-lg);
+    box-shadow: 0 24px 48px -20px rgba(36, 28, 20, .35);
+    opacity: 0; visibility: hidden; transform: translateY(-8px);
+    transition: opacity 200ms ease, transform 200ms ease, visibility 0s linear 200ms;
+  }
+  nav.is-open .nav-links { opacity: 1; visibility: visible; transform: translateY(0); transition: opacity 200ms ease, transform 200ms ease; }
+  .nav-links a { font-size: 17px; color: var(--text); padding: 14px 16px; border-radius: var(--radius-md); }
+  .nav-links a:active { background: var(--bg-tint); }
+}
+@media (max-width: 420px) { .nav-cta-extra { display: none; } }
+@media (prefers-reduced-motion: reduce) { .nav-links, .nav-toggle span { transition: none !important; } }
 
 .nav-cta {
   font-size: 13.5px;
@@ -721,7 +757,9 @@ blockquote.pull {
 .field-optional { font-style: normal; text-transform: none; letter-spacing: 0; font-weight: 400; }
 
 /* Coragi em cards compactos (14 volumes): mesma linguagem dos lançamentos, menores, em grade de 3 a 4 colunas */
-.book-grid-compact { grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.book-grid-compact { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (min-width: 900px) { .book-grid-compact { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { .book-grid-compact { grid-template-columns: repeat(4, minmax(0, 1fr)); } } /* 16 itens = 4 x 4 */
 .book-card-compact { gap: 16px; align-items: center; padding: 14px; border-radius: var(--radius-md); }
 .book-card-compact .book-cover { width: 96px; border-radius: 6px; box-shadow: 0 10px 20px -10px rgba(36, 28, 20, .45); }
 .book-card-compact .book-meta { margin-bottom: 4px; font-size: 11px; }

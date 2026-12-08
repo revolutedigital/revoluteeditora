@@ -143,6 +143,29 @@
     });
   }
 
+  /* ---------- Menu no celular ---------- */
+  const navMenu = document.querySelector('nav');
+  const navToggle = document.querySelector('[data-nav-toggle]');
+  if (navMenu && navToggle) {
+    const setMenu = (aberto, { devolverFoco = false } = {}) => {
+      navMenu.classList.toggle('is-open', aberto);
+      navToggle.setAttribute('aria-expanded', String(aberto));
+      navToggle.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+      if (!aberto && devolverFoco) navToggle.focus();
+    };
+    navToggle.addEventListener('click', () => setMenu(!navMenu.classList.contains('is-open')));
+    // Tocar num link (âncora ou outra página) ou no CTA fecha o menu.
+    navMenu.querySelectorAll('.nav-links a, .nav-cta').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && navMenu.classList.contains('is-open')) setMenu(false, { devolverFoco: true });
+    });
+    document.addEventListener('pointerdown', (event) => {
+      if (navMenu.classList.contains('is-open') && !navMenu.contains(event.target)) setMenu(false);
+    });
+    // Girou o celular / alargou a janela até o layout de desktop: o painel não faz mais sentido aberto.
+    window.matchMedia('(min-width: 860px)').addEventListener('change', (event) => { if (event.matches) setMenu(false); });
+  }
+
   /* ---------- Nav ganha destaque depois que o hero sai da tela ---------- */
   const navEl = document.querySelector('nav');
   const heroEl = document.querySelector('.hero');
