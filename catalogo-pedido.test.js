@@ -63,3 +63,21 @@ test('texto do pedido lista título, EAN, quantidade e total em reais', () => {
   assert.match(texto, /10 × Livro de Colorir Comfy \(EAN 7898000000014\)/);
   assert.match(texto, /10 unidades · Total R\$\s?49,90/);
 });
+
+test('Mairinque 088209 usa a seleção negociada e preserva o mínimo do catálogo geral', () => {
+  const catalogo = require('./catalogo-pedido').carregarCatalogo();
+  const selecao = catalogo.selecoes.get('mairinque');
+  const itens = selecao.dados.itens.map(({ id, quantidade }) => ({ id, qtd: quantidade, repasse: 0 }));
+  const pedido = validarPedido({ ...contato, cliente: 'mairinque', itens }, catalogo);
+  assert.equal(pedido.linhas.length, 41);
+  assert.equal(pedido.unidades, 163);
+  assert.equal(pedido.total, 2999.90);
+  assert.equal(pedido.total, catalogo.clientes.mairinque.metaSugerida);
+  assert.equal(pedido.linhas.find(item => item.id === '129737').subtotal, 246.33);
+  assert.equal(validarPedido({ ...contato, itens }, catalogo).ok, false);
+  const geral = [{ id: catalogo.dados.itens[0].id, qtd: 10 }];
+  assert.equal(validarPedido({ ...contato, cliente: 'mairinque', itens: geral }, catalogo).ok, false);
+  assert.equal(validarPedido({ ...contato, itens: geral }, catalogo).ok, true);
+  geral[0].qtd = 1;
+  assert.equal(validarPedido({ ...contato, itens: geral }, catalogo).ok, false);
+});

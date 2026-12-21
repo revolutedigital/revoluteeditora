@@ -1,6 +1,8 @@
 {
- "mairinque": {
-  "nome": "Supermercados de Mairinque",
-  "metaSugerida": 20000
- }
+  "mairinque": {
+    "nome": "Supermercado Mairinque · Matriz",
+    "metaSugerida": 2999.90,
+    "arquivo": "catalogo-mairinque.json",
+    "referencia": "088209"
+  }
 }
