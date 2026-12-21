@@ -157,3 +157,10 @@ img { max-width: 100%; display: block; }
   .cat-linha-info b { font-weight: 700; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+.cat-arquivos:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 4px; }
+.cat-arquivos a { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; color: var(--cat-text); font-size: 15px; }
+.cat-totais[hidden], .cat-totais div[hidden] { display: none; }
+@media (max-width: 540px) {
+  .cat-arquivos a { flex: 1 1 43%; padding: 0 8px; font-size: 14px; }
+}

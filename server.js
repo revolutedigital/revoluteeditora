@@ -166,6 +166,10 @@ app.get('/sitemap.xml', (req, res) => {
 
 // Assets/ (capas, fontes, logos) quase nunca muda depois de publicado —
 // cache longo direto no navegador ajuda LCP em visitas repetidas.
+app.use(['/Assets/Mairinque-088209', '/catalogo-mairinque.json'], (_req, res, next) => {
+  res.set('X-Robots-Tag', 'noindex, nofollow');
+  next();
+});
 app.use('/Assets', express.static(path.join(__dirname, 'Assets'), { maxAge: '7d', immutable: true }));
 
 // index:false porque a home já tem rota própria acima (com canonical/robots

@@ -21,9 +21,16 @@ function carregarJson(arquivo) {
 }
 
 function carregarCatalogo() {
+  const clientes = carregarJson(ARQUIVO_CLIENTES);
+  const selecoes = new Map();
+  for (const [slug, cliente] of Object.entries(clientes)) {
+    if (!cliente.arquivo) continue;
+    const dados = carregarJson(path.join(__dirname, cliente.arquivo));
+    selecoes.set(slug, { dados, porId: new Map(dados.itens.map(item => [item.id, item])) });
+  }
   const dados = carregarJson(ARQUIVO_DADOS);
   const porId = new Map(dados.itens.map((item) => [item.id, item]));
-  return { dados, porId, clientes: carregarJson(ARQUIVO_CLIENTES) };
+  return { dados, porId, clientes, selecoes };
 }
 
 /**
@@ -32,13 +39,15 @@ function carregarCatalogo() {
  */
 function validarPedido(corpo, catalogo) {
   const texto = (valor, max) => String(valor ?? '').trim().slice(0, max);
-  const qtdMinima = catalogo.dados.regras.qtdMinima;
+
 
   const contato = { nome: texto(corpo?.nome, 120), loja: texto(corpo?.loja, 120), telefone: texto(corpo?.telefone, 40), email: texto(corpo?.email, 160) };
   if (!contato.nome || !contato.telefone) return { ok: false, erro: 'Informe seu nome e telefone.' };
   if (contato.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contato.email)) return { ok: false, erro: 'E-mail inválido.' };
 
-  const cliente = SLUG.test(String(corpo?.cliente || '')) && catalogo.clientes[corpo.cliente] ? corpo.cliente : null;
+  const cliente = SLUG.test(String(corpo?.cliente || '')) && Object.hasOwn(catalogo.clientes, corpo.cliente) ? corpo.cliente : null;
+  const selecao = catalogo.selecoes?.get(cliente) ?? catalogo;
+  const qtdMinima = selecao.dados.regras.qtdMinima;
 
   if (!Array.isArray(corpo?.itens) || corpo.itens.length === 0) return { ok: false, erro: 'O pedido está vazio.' };
   if (corpo.itens.length > MAX_ITENS_NO_PEDIDO) return { ok: false, erro: 'Itens demais no pedido.' };
@@ -46,7 +55,7 @@ function validarPedido(corpo, catalogo) {
   const vistos = new Set();
   const linhas = [];
   for (const entrada of corpo.itens) {
-    const item = catalogo.porId.get(String(entrada?.id));
+    const item = selecao.porId.get(String(entrada?.id));
     const qtd = Number(entrada?.qtd);
     if (!item) return { ok: false, erro: 'Item fora do catálogo.' };
     if (vistos.has(item.id)) return { ok: false, erro: 'Item repetido no pedido.' };

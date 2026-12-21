@@ -70,9 +70,11 @@
   };
   const restaurar = () => {
     try {
-      const salvo = JSON.parse(window.localStorage.getItem(chaveArmazenamento) || '[]');
-      salvo.forEach(([id, qtd]) => { if (itensPorId.has(id) && Number.isInteger(qtd) && qtd >= dados.regras.qtdMinima) pedido.set(id, qtd); });
-    } catch { /* sem pedido anterior */ }
+      const salvo = JSON.parse(window.localStorage.getItem(chaveArmazenamento) || 'null');
+      if (!Array.isArray(salvo)) return false;
+      salvo.forEach(([id, qtd]) => { if (itensPorId.has(id) && Number.isInteger(qtd) && qtd >= qtdMinima() && qtd <= qtdMaxima()) pedido.set(id, qtd); });
+      return salvo.length === pedido.size;
+    } catch { return false; }
   };
 
   const qtdMinima = () => dados.regras.qtdMinima;
@@ -102,7 +104,7 @@
   function htmlDoCard(item) {
     const barras = svgEan13(item.ean);
     const cfop = item.cfop || dados.regras.cfop;
-    const selo = item.tipo === 'brinquedo' ? 'Brinquedo · Inmetro' : 'Livro';
+    const selo = item.embalagem === 'DP' ? 'Display · 18 latinhas' : item.tipo === 'brinquedo' ? 'Brinquedo · Inmetro' : 'Livro';
     return `
       <li class="cat-card" data-id="${escapar(item.id)}">
         <div class="cat-foto">
@@ -111,8 +113,10 @@
         </div>
         <div class="cat-corpo">
           <h3 class="cat-nome">${escapar(item.nome)}</h3>
-          <div class="cat-preco">${brl.format(item.repasse)}<small>repasse por unidade</small></div>
-          <div class="cat-venda">Venda sugerida ${brl.format(item.venda)} · margem <b>${pct.format(margemDaLoja(item))}</b></div>
+          <div class="cat-preco">${brl.format(item.repasse)}<small>repasse por ${item.embalagem === 'DP' ? 'display' : 'unidade'}</small></div>
+          ${cliente?.arquivo
+            ? `<div class="cat-venda">Cód. ${escapar(item.id)} · NCM ${escapar(formatarNcm(item.ncm))}</div>`
+            : `<div class="cat-venda">Venda sugerida ${brl.format(item.venda)} · margem <b>${pct.format(margemDaLoja(item))}</b></div>`}
           <div class="cat-qtd" role="group" aria-label="Quantidade de ${escapar(item.nome)}">
             <button type="button" data-menos aria-label="Diminuir ${qtdMinima()} unidades">−</button>
             <input type="number" inputmode="numeric" min="0" max="${qtdMaxima()}" step="1" value="0" data-qtd aria-label="Unidades">
@@ -124,7 +128,7 @@
             <dl>
               <dt>EAN</dt><dd>${escapar(item.ean)}</dd>
               <dt>NCM</dt><dd>${escapar(formatarNcm(item.ncm))}</dd>
-              <dt>CFOP</dt><dd>${escapar(cfop)}</dd>
+              ${cfop ? `<dt>CFOP</dt><dd>${escapar(cfop)}</dd>` : ''}
             </dl>
           </div>
         </div>
@@ -138,7 +142,7 @@
     return dados.itens.filter((item) => {
       if (categoriaAtiva !== 'todas' && item.cat !== categoriaAtiva) return false;
       if (!termo) return true;
-      return semAcento(`${item.nome} ${item.ean}`).includes(termo);
+      return semAcento(`${item.nome} ${item.ean} ${item.id} ${item.ncm} ${formatarNcm(item.ncm)}`).includes(termo);
     });
   }
 
@@ -172,7 +176,7 @@
     let unidades = 0; let repasse = 0; let venda = 0;
     pedido.forEach((qtd, id) => {
       const item = itensPorId.get(id);
-      unidades += qtd; repasse += qtd * item.repasse; venda += qtd * item.venda;
+      unidades += qtd; repasse += qtd * item.repasse; if (item.venda) venda += qtd * item.venda;
     });
     return { unidades, repasse: Math.round(repasse * 100) / 100, venda: Math.round(venda * 100) / 100, titulos: pedido.size };
   }
@@ -192,7 +196,8 @@
   function desenharPedido() {
     const t = totais();
     el.pedidoVazio.hidden = t.titulos > 0;
-    el.totais.hidden = el.nota.hidden = t.titulos === 0;
+    el.totais.hidden = t.titulos === 0;
+    el.nota.hidden = !t.venda;
     el.lista.innerHTML = [...pedido].map(([id, qtd]) => {
       const item = itensPorId.get(id);
       return `
@@ -217,11 +222,22 @@
     $('[data-total-margem]').textContent = t.venda ? pct.format(1 - t.repasse / t.venda) : '—';
   }
 
+  function carregarQuantidades() {
+    dados.itens.forEach(item => pedido.set(item.id, item.quantidade));
+  }
+
   /** Pedido sugerido: reparte a meta do cliente entre as categorias (mix da proposta) usando os títulos em destaque. */
   function montarPedidoSugerido() {
     const meta = cliente?.metaSugerida;
     if (!meta) return;
     pedido.clear();
+    if (cliente.arquivo) {
+      carregarQuantidades();
+      salvar();
+      desenharGrade();
+      atualizarResumo();
+      return;
+    }
     const mix = dados.mixSugerido;
     Object.entries(mix).forEach(([cat, parte]) => {
       const destaques = dados.itens.filter((item) => item.cat === cat && item.destaque);
@@ -328,13 +344,17 @@
   /* ---------- Início ---------- */
   async function iniciar() {
     const versao = new URL(document.currentScript?.src || window.location.href, window.location.href).searchParams.get('v') || '';
-    const [respDados, respClientes] = await Promise.all([fetch(`/catalogo-dados.json?v=${versao}`), fetch(`/catalogo-clientes.json?v=${versao}`)]);
-    if (!respDados.ok) throw new Error('catálogo indisponível');
-    dados = await respDados.json();
+    const respClientes = await fetch(`/catalogo-clientes.json?v=${versao}`);
+    if (!respClientes.ok && slugCliente) throw new Error('Cliente indisponível');
     const clientes = respClientes.ok ? await respClientes.json() : {};
+    cliente = slugCliente && Object.hasOwn(clientes, slugCliente) ? clientes[slugCliente] : null;
+    const arquivo = cliente?.arquivo || 'catalogo-dados.json';
+    const respDados = await fetch(`/${arquivo}?v=${versao}`);
+    if (!respDados.ok) throw new Error('Catálogo indisponível');
+    dados = await respDados.json();
     dados.itens.forEach((item) => itensPorId.set(item.id, item));
-    cliente = slugCliente && clientes[slugCliente] ? clientes[slugCliente] : null;
     chaveArmazenamento = `catalogo:${cliente ? slugCliente : 'geral'}`;
+    if (cliente?.arquivo) chaveArmazenamento += `:${dados.versao}`;
 
     el.qtdMinima.textContent = qtdMinima();
     if (cliente) {
@@ -346,7 +366,21 @@
         el.btnSugerido.hidden = false;
       }
     }
-    restaurar();
+    const restaurado = restaurar();
+    if (cliente?.arquivo) {
+      document.title = `Pedido ${cliente.referencia} · Mairinque | Editora Revolute`;
+      $('.cat-intro h1').textContent = `Pedido sugerido · ${cliente.referencia}`;
+      $('[data-instrucao]').textContent = 'Confira os produtos e ajuste as quantidades. Os arquivos para download mantêm a proposta de 20/12.';
+      const unidades = dados.itens.reduce((total, item) => total + item.quantidade, 0);
+      el.avisoMeta.textContent = `${dados.itens.length} referências · ${unidades} unidades de venda · ${brl.format(cliente.metaSugerida)}`;
+      $('[data-arquivos]').hidden = false;
+      $('[data-busca]').placeholder = 'Buscar título, código, EAN ou NCM';
+      el.btnSugerido.textContent = 'Restaurar pedido sugerido';
+      $('[data-total-venda]').parentElement.hidden = true;
+      $('[data-total-margem]').parentElement.hidden = true;
+      $('.cat-rodape').textContent = 'Confira o EAN e o NCM na nota fiscal e na embalagem. O Minecraft é vendido por display de 18 latinhas.';
+      if (!restaurado) { pedido.clear(); carregarQuantidades(); }
+    }
     desenharChips();
     desenharGrade();
     atualizarResumo();

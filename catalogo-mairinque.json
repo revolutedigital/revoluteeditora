@@ -1,0 +1,490 @@
+{
+  "versao": "088209-20261221",
+  "regras": {
+    "qtdMinima": 1,
+    "qtdMaxima": 5000
+  },
+  "categorias": [
+    {
+      "id": "0",
+      "nome": "Diários"
+    },
+    {
+      "id": "1",
+      "nome": "Pintura"
+    },
+    {
+      "id": "2",
+      "nome": "Interativos"
+    },
+    {
+      "id": "3",
+      "nome": "Adesivos e 3D"
+    },
+    {
+      "id": "4",
+      "nome": "Atividades"
+    },
+    {
+      "id": "5",
+      "nome": "Colorir"
+    },
+    {
+      "id": "6",
+      "nome": "Editora"
+    }
+  ],
+  "itens": [
+    {
+      "id": "123301",
+      "nome": "Diário Luluca – Livro Secreto com Caneta",
+      "ean": "9786555477672",
+      "ncm": "49030000",
+      "cat": "0",
+      "repasse": 25.33,
+      "quantidade": 8,
+      "imagem": "/Assets/Mairinque-088209/123301.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "134788",
+      "nome": "Diário Meu Livro Secreto Teen – 68 páginas",
+      "ean": "9788537663127",
+      "ncm": "49019900",
+      "cat": "0",
+      "repasse": 20.23,
+      "quantidade": 2,
+      "imagem": "/Assets/Mairinque-088209/134788.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "107872",
+      "nome": "Aquabook Carros – 10 páginas",
+      "ean": "9786556175652",
+      "ncm": "49019900",
+      "cat": "1",
+      "repasse": 12.75,
+      "quantidade": 5,
+      "imagem": "/Assets/Mairinque-088209/107872.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "107873",
+      "nome": "Aquabook Dinossauro – 10 páginas",
+      "ean": "9786556175669",
+      "ncm": "49019900",
+      "cat": "1",
+      "repasse": 12.75,
+      "quantidade": 1,
+      "imagem": "/Assets/Mairinque-088209/107873.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "107874",
+      "nome": "Aquabook Princesas – 10 páginas",
+      "ean": "9786556175683",
+      "ncm": "49019900",
+      "cat": "1",
+      "repasse": 12.75,
+      "quantidade": 5,
+      "imagem": "/Assets/Mairinque-088209/107874.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "113196",
+      "nome": "Aquarela Carros – 16 páginas",
+      "ean": "9788533100473",
+      "ncm": "49019900",
+      "cat": "1",
+      "repasse": 10.12,
+      "quantidade": 4,
+      "imagem": "/Assets/Mairinque-088209/113196.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "107752",
+      "nome": "Aquarela Dinos – 16 páginas",
+      "ean": "9788533100497",
+      "ncm": "49019900",
+      "cat": "1",
+      "repasse": 10.12,
+      "quantidade": 4,
+      "imagem": "/Assets/Mairinque-088209/107752.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "120906",
+      "nome": "Aquarela Stitch – 16 páginas",
+      "ean": "9786556583259",
+      "ncm": "49030000",
+      "cat": "1",
+      "repasse": 17.85,
+      "quantidade": 4,
+      "imagem": "/Assets/Mairinque-088209/120906.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "107753",
+      "nome": "Aquarela Unicórnios – 16 páginas",
+      "ean": "9788533100527",
+      "ncm": "49019900",
+      "cat": "1",
+      "repasse": 10.12,
+      "quantidade": 4,
+      "imagem": "/Assets/Mairinque-088209/107753.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "107743",
+      "nome": "Livro Fantoche Dinossauros – 16 páginas",
+      "ean": "9786556174846",
+      "ncm": "49019900",
+      "cat": "2",
+      "repasse": 30.43,
+      "quantidade": 1,
+      "imagem": "/Assets/Mairinque-088209/107743.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "121472",
+      "nome": "Livro Fantoche Os Três Porquinhos",
+      "ean": "9786556174853",
+      "ncm": "49019900",
+      "cat": "2",
+      "repasse": 30.43,
+      "quantidade": 1,
+      "imagem": "/Assets/Mairinque-088209/121472.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "117196",
+      "nome": "Kit Divertido Patrulha Canina",
+      "ean": "9786526110072",
+      "ncm": "49030000",
+      "cat": "2",
+      "repasse": 42.33,
+      "quantidade": 3,
+      "imagem": "/Assets/Mairinque-088209/117196.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "121482",
+      "nome": "1001 Adesivos – Animais",
+      "ean": "9788537651001",
+      "ncm": "49019900",
+      "cat": "3",
+      "repasse": 21.93,
+      "quantidade": 5,
+      "imagem": "/Assets/Mairinque-088209/121482.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "123272",
+      "nome": "500 Adesivos – Bluey",
+      "ean": "9786561260183",
+      "ncm": "49030000",
+      "cat": "3",
+      "repasse": 19.55,
+      "quantidade": 5,
+      "imagem": "/Assets/Mairinque-088209/123272.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "115013",
+      "nome": "750 Adesivos Strass – Princesas",
+      "ean": "9788537648889",
+      "ncm": "49019900",
+      "cat": "3",
+      "repasse": 18.19,
+      "quantidade": 4,
+      "imagem": "/Assets/Mairinque-088209/115013.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "135391",
+      "nome": "Cenário 3D com Adesivos – Barbie",
+      "ean": "9788557586987",
+      "ncm": "49030000",
+      "cat": "3",
+      "repasse": 12.75,
+      "quantidade": 3,
+      "imagem": "/Assets/Mairinque-088209/135391.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "135392",
+      "nome": "Cenário 3D com Adesivos – Harry Potter",
+      "ean": "9788557587397",
+      "ncm": "49030000",
+      "cat": "3",
+      "repasse": 12.75,
+      "quantidade": 3,
+      "imagem": "/Assets/Mairinque-088209/135392.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "134008",
+      "nome": "Cenário 3D Mini Mundo Animais",
+      "ean": "9786556654300",
+      "ncm": "49019900",
+      "cat": "3",
+      "repasse": 33.83,
+      "quantidade": 1,
+      "imagem": "/Assets/Mairinque-088209/134008.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "121446",
+      "nome": "333 Atividades Espiral – Menina",
+      "ean": "9788537659809",
+      "ncm": "49019900",
+      "cat": "4",
+      "repasse": 17.85,
+      "quantidade": 4,
+      "imagem": "/Assets/Mairinque-088209/121446.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "121447",
+      "nome": "333 Atividades Espiral – Menino",
+      "ean": "9788537659816",
+      "ncm": "49019900",
+      "cat": "4",
+      "repasse": 17.85,
+      "quantidade": 4,
+      "imagem": "/Assets/Mairinque-088209/121447.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "113192",
+      "nome": "505 Atividades – Capa Glitter",
+      "ean": "9786556172415",
+      "ncm": "49019900",
+      "cat": "4",
+      "repasse": 15.13,
+      "quantidade": 4,
+      "imagem": "/Assets/Mairinque-088209/113192.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "121460",
+      "nome": "Colorir Antiestresse – Arte de Ficar Zen",
+      "ean": "9786556176826",
+      "ncm": "49019900",
+      "cat": "5",
+      "repasse": 20.23,
+      "quantidade": 2,
+      "imagem": "/Assets/Mairinque-088209/121460.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "121459",
+      "nome": "Colorir Antiestresse – Mandalas",
+      "ean": "9786556173207",
+      "ncm": "49019900",
+      "cat": "5",
+      "repasse": 20.23,
+      "quantidade": 2,
+      "imagem": "/Assets/Mairinque-088209/121459.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "120940",
+      "nome": "Livro de Colorir Circus – 48 páginas",
+      "ean": "9788557584785",
+      "ncm": "49030000",
+      "cat": "5",
+      "repasse": 4.34,
+      "quantidade": 5,
+      "imagem": "/Assets/Mairinque-088209/120940.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "121719",
+      "nome": "Livro de Colorir Comfy Vibes – 48 páginas",
+      "ean": "9788557584662",
+      "ncm": "49030000",
+      "cat": "5",
+      "repasse": 4.34,
+      "quantidade": 5,
+      "imagem": "/Assets/Mairinque-088209/121719.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "122419",
+      "nome": "Livro de Colorir Cute e Cozy – 96p, capa dura",
+      "ean": "9788557584747",
+      "ncm": "49030000",
+      "cat": "5",
+      "repasse": 8.93,
+      "quantidade": 5,
+      "imagem": "/Assets/Mairinque-088209/122419.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "120896",
+      "nome": "Livro de Colorir Dinosaurs – 48 páginas",
+      "ean": "9788557584945",
+      "ncm": "49030000",
+      "cat": "5",
+      "repasse": 7.65,
+      "quantidade": 5,
+      "imagem": "/Assets/Mairinque-088209/120896.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "120898",
+      "nome": "Livro de Colorir Fofinhos – 96p, capa dura",
+      "ean": "9788557584891",
+      "ncm": "49030000",
+      "cat": "5",
+      "repasse": 8.93,
+      "quantidade": 5,
+      "imagem": "/Assets/Mairinque-088209/120898.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "124088",
+      "nome": "Livro de Colorir Harry Potter – 6 canetinhas",
+      "ean": "9788557584150",
+      "ncm": "49030000",
+      "cat": "5",
+      "repasse": 13.43,
+      "quantidade": 5,
+      "imagem": "/Assets/Mairinque-088209/124088.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "123487",
+      "nome": "Livro de Colorir Stitch – com adesivos",
+      "ean": "7908689930300",
+      "ncm": "48202000",
+      "cat": "5",
+      "repasse": 47.43,
+      "quantidade": 3,
+      "imagem": "/Assets/Mairinque-088209/123487.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "120897",
+      "nome": "Livro de Colorir Sunny Days – 48 páginas",
+      "ean": "9788557584952",
+      "ncm": "49030000",
+      "cat": "5",
+      "repasse": 7.65,
+      "quantidade": 5,
+      "imagem": "/Assets/Mairinque-088209/120897.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "092278",
+      "nome": "101 Desenhos – Patrulha Canina",
+      "ean": "9788538094005",
+      "ncm": "49030000",
+      "cat": "5",
+      "repasse": 14.88,
+      "quantidade": 4,
+      "imagem": "/Assets/Mairinque-088209/092278.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "134796",
+      "nome": "Colorir Animais de Estimação – com 12 lápis",
+      "ean": "9788537664575",
+      "ncm": "49019900",
+      "cat": "5",
+      "repasse": 10.63,
+      "quantidade": 4,
+      "imagem": "/Assets/Mairinque-088209/134796.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "107745",
+      "nome": "Livro Tapete – +100 Desenhos",
+      "ean": "9788537644287",
+      "ncm": "49019900",
+      "cat": "5",
+      "repasse": 8.33,
+      "quantidade": 5,
+      "imagem": "/Assets/Mairinque-088209/107745.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "107744",
+      "nome": "Livro Tapete – Dinos",
+      "ean": "9788537644294",
+      "ncm": "49019900",
+      "cat": "5",
+      "repasse": 8.33,
+      "quantidade": 5,
+      "imagem": "/Assets/Mairinque-088209/107744.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "120524",
+      "nome": "Stamp Pack Stitch – Carimbos",
+      "ean": "9786556582979",
+      "ncm": "49030000",
+      "cat": "5",
+      "repasse": 19.55,
+      "quantidade": 4,
+      "imagem": "/Assets/Mairinque-088209/120524.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "115042",
+      "nome": "Livro de Banho – Amiguinhos da Fazenda",
+      "ean": "9788537612460",
+      "ncm": "49019900",
+      "cat": "2",
+      "repasse": 15.64,
+      "quantidade": 4,
+      "imagem": "/Assets/Mairinque-088209/115042.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "120031",
+      "nome": "Livro Pedagógico – Tabuada Escolinha",
+      "ean": "9788537617137",
+      "ncm": "49019900",
+      "cat": "4",
+      "repasse": 5.53,
+      "quantidade": 2,
+      "imagem": "/Assets/Mairinque-088209/120031.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "130769",
+      "nome": "Livro Sonoro – Toque e Sinta Animais da Selva",
+      "ean": "9788555585708",
+      "ncm": "49019900",
+      "cat": "2",
+      "repasse": 55.25,
+      "quantidade": 2,
+      "imagem": "/Assets/Mairinque-088209/130769.jpg",
+      "embalagem": "UN"
+    },
+    {
+      "id": "129737",
+      "nome": "Minecraft Mini Latinha • Leonora",
+      "ean": "7897256226505",
+      "ncm": "49030000",
+      "cat": "4",
+      "repasse": 246.33,
+      "quantidade": 1,
+      "imagem": "/Assets/Mairinque-088209/129737.jpg",
+      "embalagem": "DP"
+    },
+    {
+      "id": "040863",
+      "nome": "Quatro Caras Entram em um Bar",
+      "ean": "9786597841004",
+      "ncm": "49019900",
+      "cat": "6",
+      "repasse": 29.9,
+      "quantidade": 15,
+      "imagem": "/Assets/Mairinque-088209/040863.png",
+      "embalagem": "UN"
+    }
+  ]
+}
