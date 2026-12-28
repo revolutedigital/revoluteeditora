@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RevCommerce | Demonstração da Revolute Editora</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f7;color:#112e40;font:16px/1.55 system-ui,sans-serif}
+header{background:#102d40;color:white;padding:20px 6%;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+strong{font-size:21px}strong span{color:#67dfc2}main{width:min(92%,980px);margin:5vh auto}
+small{font-weight:700;color:#006658;letter-spacing:.09em}h1{font-size:clamp(32px,5vw,52px);line-height:1.1;letter-spacing:-.04em;margin:12px 0}
+p{max-width:70ch;color:#495f6c}section{display:grid;grid-template-columns:1fr 1fr;border:1px solid #d7dfe2;border-radius:20px;overflow:hidden;background:white;margin:30px 0 18px}
+article,aside{padding:clamp(20px,4vw,38px);min-width:0}aside{background:#e4f4ef}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:16px}select,input,button{font:inherit;display:block;width:100%;border-radius:8px;padding:12px;border:1px solid #93a9ae;background:white;color:inherit;margin-top:6px}
+button{background:#065d54;color:white;cursor:pointer;border:0;font-weight:700}button:hover{background:#10463f}
+h2{line-height:1.24}dl{margin-bottom:24px}div{display:flex;justify-content:space-between;border-bottom:1px solid #b8d6cd;padding:10px 0;gap:8px}dd{font-weight:700;margin:0}
+output{font-size:20px;font-weight:bold}footer{font-size:14px;color:#495f6c}a{color:#005c53}
+@media(max-width:700px){section{grid-template-columns:1fr}input,select{font-size:16px}}
+</style>
+</head>
+<body>
+<header><strong>Rev<span>Commerce</span></strong>Revolute Editora</header>
+<main>
+<small>DEMONSTRAÇÃO INTERATIVA</small>
+<h1>Do catálogo ao anúncio</h1>
+<p>A equipe da Revolute Editora usa o RevCommerce para consultar produtos, conferir embalagens e simular margens. Com a integração ao Mercado Livre, poderá publicar anúncios e atualizar preços e estoque na própria conta.</p>
+<section>
+<article>
+<label>Produto do catálogo
+<select autocomplete="off" id="product"><option>Livro de colorir</option><option>Kit de massinhas</option><option>Caixa de lápis de cor</option></select></label>
+<label>Preço de venda (R$)<input autocomplete="off" id="price" type="number" min="0.01" max="99999" step="0.01" required></label>
+<label>Estoque disponível para venda<input autocomplete="off" id="stock" type="number" min="0" max="9999" step="1" required></label>
+<button type="button" id="reset">Restaurar exemplo</button>
+</article>
+<aside>
+<small>PRÉVIA DO ANÚNCIO</small>
+<h2 id="title"></h2>
+<dl>
+<div><dt>Preço</dt><dd id="amount"></dd></div>
+<div><dt>Custo do produto</dt><dd id="cost"></dd></div>
+<div><dt>Resultado por venda</dt><dd id="profit"></dd></div>
+<div><dt>Margem estimada</dt><dd id="margin"></dd></div>
+</dl>
+<output id="status"></output>
+</aside>
+</section>
+<footer>Dados fictícios. A simulação desconta o custo do produto, 20% da venda e R$ 5,00 de despesas por pedido. Esses valores são ilustrativos. Nenhum anúncio é enviado ao Mercado Livre. <a href="/">Conheça a Editora</a></footer>
+</main>
+<script>
+const products=[
+ {title:'Livro de colorir Jardim Encantado • 48 páginas',price:2490,cost:850,stock:12},
+ {title:'Kit de massinhas • 6 cores e 3 moldes',price:3990,cost:1700,stock:6},
+ {title:'Lápis de cor • caixa com 24 cores',price:3290,cost:1450,stock:0}
+]
+const el=id=>document.getElementById(id)
+const money=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'})
+const selected=()=>products[el('product').selectedIndex]
+function render(){
+ const item=selected()
+ const valid=el('price').validity.valid
+ const sale=Math.round(el('price').valueAsNumber*100)
+ const result=sale-item.cost-Math.round(sale*.2)-500
+ el('title').textContent=item.title
+ el('cost').textContent=money.format(item.cost/100)
+ el('amount').textContent=valid?money.format(sale/100):'—'
+ el('profit').textContent=valid?money.format(result/100):'—'
+ el('margin').textContent=valid?(Math.floor(result*10000/sale)/100).toFixed(2).replace('.',',')+'%':'—'
+ const qty=el('stock').valueAsNumber
+ el('status').textContent=!valid||!el('stock').validity.valid?'Confira o preço e a quantidade':qty===0?'Pausado por falta de estoque':result*10<sale?'Revisar preço · margem abaixo de 10%':'Rascunho · estoque disponível de '+qty
+}
+function reset(){
+ el('price').value=(selected().price/100).toFixed(2)
+ el('stock').value=selected().stock
+ render()
+}
+el('product').onchange=reset
+el('reset').onclick=reset
+el('price').oninput=el('stock').oninput=render
+reset()
+</script>
+</body></html>
